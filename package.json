@@ -1,5 +1,5 @@
 {
-  "name": "personalhub-web-v1",
+  "name": "personalhub-web",
   "private": true,
   "scripts": {
     "build": "turbo run build",
