@@ -23,14 +23,8 @@ import type {
   UseQueryResult
 } from '@tanstack/react-query';
 
-import axios from 'axios';
 import type {
-  AxiosError,
-  AxiosRequestConfig,
-  AxiosResponse
-} from 'axios';
-
-import type {
+  ApiErrorResponse,
   ApiResponseArchiveExpenseResult,
   ApiResponseCreateExpenseResult,
   ApiResponseDeleteExpenseResult,
@@ -44,14 +38,16 @@ import type {
   ApiResponseUpdateExpenseResult,
   CreateExpenseRequest,
   ExportExpensesRequest,
-  GetReportCategoriesParams,
-  GetReportOverviewParams,
-  GetReportTrendsParams,
-  SearchArchivedParams,
-  SearchParams,
+  GetExpenseReportCategoriesParams,
+  GetExpenseReportOverviewParams,
+  GetExpenseReportTrendsParams,
+  SearchArchivedExpensesParams,
+  SearchExpensesParams,
   UpdateExpenseRequest
 } from '../../models';
 
+import { customInstance } from '../../mutator/custom-instance';
+import type { ErrorType , BodyType } from '../../mutator/custom-instance';
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
@@ -75,93 +71,81 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
-export const search = (
-    params?: SearchParams, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ApiResponseSearchExpensesResult>> => {
+export const searchExpenses = (
+    params?: SearchExpensesParams,
+ signal?: AbortSignal
+) => {
 
 
-    return axios.get(
-      `/api/v1/expenses`,{
-    ...options,
-        params: {...params, ...options?.params},}
-    );
-  }
-
-export const getSearchUrl = (params?: SearchParams,) => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/expenses`,
-    baseURL: '',
-    params,
-
-  });
-}
+      return customInstance<ApiResponseSearchExpensesResult>(
+      {url: `/api/v1/expenses`, method: 'GET',
+        params, signal
+    },
+      );
+    }
 
 
 
 
-export const getSearchQueryKey = (params?: SearchParams,) => {
+export const getSearchExpensesQueryKey = (params?: SearchExpensesParams,) => {
     return [
     `/api/v1/expenses`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getSearchQueryOptions = <TData = Awaited<ReturnType<typeof search>>, TError = AxiosError<unknown>>(params?: SearchParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof search>>, TError, TData>>, axios?: AxiosRequestConfig}
+export const getSearchExpensesQueryOptions = <TData = Awaited<ReturnType<typeof searchExpenses>>, TError = ErrorType<ApiErrorResponse>>(params?: SearchExpensesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof searchExpenses>>, TError, TData>>, }
 ) => {
 
-const {query: queryOptions, axios: axiosOptions} = options ?? {};
+const {query: queryOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getSearchQueryKey(params);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof search>>> = ({ signal }) => search(params, { signal, ...axiosOptions });
+  const queryKey =  queryOptions?.queryKey ?? getSearchExpensesQueryKey(params);
 
 
 
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof searchExpenses>>> = ({ signal }) => searchExpenses(params, signal);
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof search>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof searchExpenses>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type SearchQueryResult = NonNullable<Awaited<ReturnType<typeof search>>>
-export type SearchQueryError = AxiosError<unknown>
+export type SearchExpensesQueryResult = NonNullable<Awaited<ReturnType<typeof searchExpenses>>>
+export type SearchExpensesQueryError = ErrorType<ApiErrorResponse>
 
 
-export function useSearch<TData = Awaited<ReturnType<typeof search>>, TError = AxiosError<unknown>>(
- params: undefined |  SearchParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof search>>, TError, TData>> & Pick<
+export function useSearchExpenses<TData = Awaited<ReturnType<typeof searchExpenses>>, TError = ErrorType<ApiErrorResponse>>(
+ params: undefined |  SearchExpensesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof searchExpenses>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof search>>,
+          Awaited<ReturnType<typeof searchExpenses>>,
           TError,
-          Awaited<ReturnType<typeof search>>
+          Awaited<ReturnType<typeof searchExpenses>>
         > , 'initialData'
-      >, axios?: AxiosRequestConfig}
+      >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useSearch<TData = Awaited<ReturnType<typeof search>>, TError = AxiosError<unknown>>(
- params?: SearchParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof search>>, TError, TData>> & Pick<
+export function useSearchExpenses<TData = Awaited<ReturnType<typeof searchExpenses>>, TError = ErrorType<ApiErrorResponse>>(
+ params?: SearchExpensesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof searchExpenses>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof search>>,
+          Awaited<ReturnType<typeof searchExpenses>>,
           TError,
-          Awaited<ReturnType<typeof search>>
+          Awaited<ReturnType<typeof searchExpenses>>
         > , 'initialData'
-      >, axios?: AxiosRequestConfig}
+      >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useSearch<TData = Awaited<ReturnType<typeof search>>, TError = AxiosError<unknown>>(
- params?: SearchParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof search>>, TError, TData>>, axios?: AxiosRequestConfig}
+export function useSearchExpenses<TData = Awaited<ReturnType<typeof searchExpenses>>, TError = ErrorType<ApiErrorResponse>>(
+ params?: SearchExpensesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof searchExpenses>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useSearch<TData = Awaited<ReturnType<typeof search>>, TError = AxiosError<unknown>>(
- params?: SearchParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof search>>, TError, TData>>, axios?: AxiosRequestConfig}
+export function useSearchExpenses<TData = Awaited<ReturnType<typeof searchExpenses>>, TError = ErrorType<ApiErrorResponse>>(
+ params?: SearchExpensesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof searchExpenses>>, TError, TData>>, }
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getSearchQueryOptions(params,options)
+  const queryOptions = getSearchExpensesQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -173,53 +157,43 @@ export function useSearch<TData = Awaited<ReturnType<typeof search>>, TError = A
 
 
 
-export const create = (
-    createExpenseRequest: CreateExpenseRequest, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ApiResponseCreateExpenseResult>> => {
+export const createExpense = (
+    createExpenseRequest: BodyType<CreateExpenseRequest>,
+ signal?: AbortSignal
+) => {
 
 
-    return axios.post(
-      `/api/v1/expenses`,
-      createExpenseRequest,options
-    );
-  }
-
-export const getCreateUrl = () => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/expenses`,
-    baseURL: '',
-
-
-  });
-}
+      return customInstance<ApiResponseCreateExpenseResult>(
+      {url: `/api/v1/expenses`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: createExpenseRequest, signal
+    },
+      );
+    }
 
 
 
 
-export const getCreateMutationKey = () => ['create'] as const;
+export const getCreateExpenseMutationKey = () => ['createExpense'] as const;
 
-export const getCreateMutationOptions = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof create>>, TError,CreateMutationVariables, TContext>, axios?: AxiosRequestConfig}
-): UseMutationOptions<Awaited<ReturnType<typeof create>>, TError,CreateMutationVariables, TContext> => {
+export const getCreateExpenseMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createExpense>>, TError,CreateExpenseMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof createExpense>>, TError,CreateExpenseMutationVariables, TContext> => {
 
-const mutationKey = getCreateMutationKey();
-const {mutation: mutationOptions, axios: axiosOptions} = options ?
+const mutationKey = getCreateExpenseMutationKey();
+const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, axios: undefined};
+      : {mutation: { mutationKey, }};
 
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof create>>, CreateMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createExpense>>, CreateExpenseMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  create(data,axiosOptions)
+          return  createExpense(data,)
         }
 
 
@@ -229,68 +203,56 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type CreateMutationResult = NonNullable<Awaited<ReturnType<typeof create>>>
-    export type CreateMutationBody = CreateExpenseRequest
-    export type CreateMutationError = AxiosError<unknown>
-    export type CreateMutationVariables = {data: CreateExpenseRequest}
+    export type CreateExpenseMutationResult = NonNullable<Awaited<ReturnType<typeof createExpense>>>
+    export type CreateExpenseMutationBody = BodyType<CreateExpenseRequest>
+    export type CreateExpenseMutationError = ErrorType<ApiErrorResponse>
+    export type CreateExpenseMutationVariables = {data: BodyType<CreateExpenseRequest>}
 
-    export const useCreate = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof create>>, TError,CreateMutationVariables, TContext>, axios?: AxiosRequestConfig}
+    export const useCreateExpense = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createExpense>>, TError,CreateExpenseMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof create>>,
+        Awaited<ReturnType<typeof createExpense>>,
         TError,
-        CreateMutationVariables,
+        CreateExpenseMutationVariables,
         TContext
       > => {
-      return useMutation(getCreateMutationOptions(options), queryClient);
+      return useMutation(getCreateExpenseMutationOptions(options), queryClient);
     }
-    export const restore = (
-    id: string, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ApiResponseRestoreExpenseResult>> => {
+    export const restoreExpense = (
+    id: string,
+ signal?: AbortSignal
+) => {
 
 
-    return axios.post(
-      `/api/v1/expenses/restore/${id}`,
-      undefined,options
-    );
-  }
-
-export const getRestoreUrl = (id: string,) => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/expenses/restore/${id}`,
-    baseURL: '',
-
-
-  });
-}
+      return customInstance<ApiResponseRestoreExpenseResult>(
+      {url: `/api/v1/expenses/restore/${id}`, method: 'POST', signal
+    },
+      );
+    }
 
 
 
 
-export const getRestoreMutationKey = () => ['restore'] as const;
+export const getRestoreExpenseMutationKey = () => ['restoreExpense'] as const;
 
-export const getRestoreMutationOptions = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof restore>>, TError,RestoreMutationVariables, TContext>, axios?: AxiosRequestConfig}
-): UseMutationOptions<Awaited<ReturnType<typeof restore>>, TError,RestoreMutationVariables, TContext> => {
+export const getRestoreExpenseMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof restoreExpense>>, TError,RestoreExpenseMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof restoreExpense>>, TError,RestoreExpenseMutationVariables, TContext> => {
 
-const mutationKey = getRestoreMutationKey();
-const {mutation: mutationOptions, axios: axiosOptions} = options ?
+const mutationKey = getRestoreExpenseMutationKey();
+const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, axios: undefined};
+      : {mutation: { mutationKey, }};
 
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof restore>>, RestoreMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof restoreExpense>>, RestoreExpenseMutationVariables> = (props) => {
           const {id} = props ?? {};
 
-          return  restore(id,axiosOptions)
+          return  restoreExpense(id,)
         }
 
 
@@ -300,69 +262,58 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type RestoreMutationResult = NonNullable<Awaited<ReturnType<typeof restore>>>
+    export type RestoreExpenseMutationResult = NonNullable<Awaited<ReturnType<typeof restoreExpense>>>
 
-    export type RestoreMutationError = AxiosError<unknown>
-    export type RestoreMutationVariables = {id: string}
+    export type RestoreExpenseMutationError = ErrorType<ApiErrorResponse>
+    export type RestoreExpenseMutationVariables = {id: string}
 
-    export const useRestore = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof restore>>, TError,RestoreMutationVariables, TContext>, axios?: AxiosRequestConfig}
+    export const useRestoreExpense = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof restoreExpense>>, TError,RestoreExpenseMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof restore>>,
+        Awaited<ReturnType<typeof restoreExpense>>,
         TError,
-        RestoreMutationVariables,
+        RestoreExpenseMutationVariables,
         TContext
       > => {
-      return useMutation(getRestoreMutationOptions(options), queryClient);
+      return useMutation(getRestoreExpenseMutationOptions(options), queryClient);
     }
-    export const _export = (
-    exportExpensesRequest: ExportExpensesRequest, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<string>> => {
+    export const exportExpenses = (
+    exportExpensesRequest: BodyType<ExportExpensesRequest>,
+ signal?: AbortSignal
+) => {
 
 
-    return axios.post(
-      `/api/v1/expenses/export`,
-      exportExpensesRequest,{
-    ...options,}
-    );
-  }
-
-export const getExportUrl = () => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/expenses/export`,
-    baseURL: '',
-
-
-  });
-}
+      return customInstance<string>(
+      {url: `/api/v1/expenses/export`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: exportExpensesRequest, signal
+    },
+      );
+    }
 
 
 
 
-export const getExportMutationKey = () => ['_export'] as const;
+export const getExportExpensesMutationKey = () => ['exportExpenses'] as const;
 
-export const getExportMutationOptions = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof _export>>, TError,_ExportMutationVariables, TContext>, axios?: AxiosRequestConfig}
-): UseMutationOptions<Awaited<ReturnType<typeof _export>>, TError,_ExportMutationVariables, TContext> => {
+export const getExportExpensesMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof exportExpenses>>, TError,ExportExpensesMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof exportExpenses>>, TError,ExportExpensesMutationVariables, TContext> => {
 
-const mutationKey = getExportMutationKey();
-const {mutation: mutationOptions, axios: axiosOptions} = options ?
+const mutationKey = getExportExpensesMutationKey();
+const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, axios: undefined};
+      : {mutation: { mutationKey, }};
 
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof _export>>, _ExportMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof exportExpenses>>, ExportExpensesMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  _export(data,axiosOptions)
+          return  exportExpenses(data,)
         }
 
 
@@ -372,106 +323,95 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type _ExportMutationResult = NonNullable<Awaited<ReturnType<typeof _export>>>
-    export type _ExportMutationBody = ExportExpensesRequest
-    export type _ExportMutationError = AxiosError<unknown>
-    export type _ExportMutationVariables = {data: ExportExpensesRequest}
+    export type ExportExpensesMutationResult = NonNullable<Awaited<ReturnType<typeof exportExpenses>>>
+    export type ExportExpensesMutationBody = BodyType<ExportExpensesRequest>
+    export type ExportExpensesMutationError = ErrorType<ApiErrorResponse>
+    export type ExportExpensesMutationVariables = {data: BodyType<ExportExpensesRequest>}
 
-    export const useExport = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof _export>>, TError,_ExportMutationVariables, TContext>, axios?: AxiosRequestConfig}
+    export const useExportExpenses = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof exportExpenses>>, TError,ExportExpensesMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof _export>>,
+        Awaited<ReturnType<typeof exportExpenses>>,
         TError,
-        _ExportMutationVariables,
+        ExportExpensesMutationVariables,
         TContext
       > => {
-      return useMutation(getExportMutationOptions(options), queryClient);
+      return useMutation(getExportExpensesMutationOptions(options), queryClient);
     }
-    export const getDetails = (
-    id: string, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ApiResponseGetExpenseResult>> => {
+    export const getExpense = (
+    id: string,
+ signal?: AbortSignal
+) => {
 
 
-    return axios.get(
-      `/api/v1/expenses/${id}`,options
-    );
-  }
-
-export const getGetDetailsUrl = (id: string,) => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/expenses/${id}`,
-    baseURL: '',
-
-
-  });
-}
+      return customInstance<ApiResponseGetExpenseResult>(
+      {url: `/api/v1/expenses/${id}`, method: 'GET', signal
+    },
+      );
+    }
 
 
 
 
-export const getGetDetailsQueryKey = (id: string,) => {
+export const getGetExpenseQueryKey = (id: string,) => {
     return [
     `/api/v1/expenses/${id}`
     ] as const;
     }
 
 
-export const getGetDetailsQueryOptions = <TData = Awaited<ReturnType<typeof getDetails>>, TError = AxiosError<unknown>>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetails>>, TError, TData>>, axios?: AxiosRequestConfig}
+export const getGetExpenseQueryOptions = <TData = Awaited<ReturnType<typeof getExpense>>, TError = ErrorType<ApiErrorResponse>>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExpense>>, TError, TData>>, }
 ) => {
 
-const {query: queryOptions, axios: axiosOptions} = options ?? {};
+const {query: queryOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetDetailsQueryKey(id);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDetails>>> = ({ signal }) => getDetails(id, { signal, ...axiosOptions });
+  const queryKey =  queryOptions?.queryKey ?? getGetExpenseQueryKey(id);
 
 
 
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getExpense>>> = ({ signal }) => getExpense(id, signal);
 
 
-   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDetails>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getExpense>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetDetailsQueryResult = NonNullable<Awaited<ReturnType<typeof getDetails>>>
-export type GetDetailsQueryError = AxiosError<unknown>
+export type GetExpenseQueryResult = NonNullable<Awaited<ReturnType<typeof getExpense>>>
+export type GetExpenseQueryError = ErrorType<ApiErrorResponse>
 
 
-export function useGetDetails<TData = Awaited<ReturnType<typeof getDetails>>, TError = AxiosError<unknown>>(
- id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetails>>, TError, TData>> & Pick<
+export function useGetExpense<TData = Awaited<ReturnType<typeof getExpense>>, TError = ErrorType<ApiErrorResponse>>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExpense>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getDetails>>,
+          Awaited<ReturnType<typeof getExpense>>,
           TError,
-          Awaited<ReturnType<typeof getDetails>>
+          Awaited<ReturnType<typeof getExpense>>
         > , 'initialData'
-      >, axios?: AxiosRequestConfig}
+      >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetDetails<TData = Awaited<ReturnType<typeof getDetails>>, TError = AxiosError<unknown>>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetails>>, TError, TData>> & Pick<
+export function useGetExpense<TData = Awaited<ReturnType<typeof getExpense>>, TError = ErrorType<ApiErrorResponse>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExpense>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getDetails>>,
+          Awaited<ReturnType<typeof getExpense>>,
           TError,
-          Awaited<ReturnType<typeof getDetails>>
+          Awaited<ReturnType<typeof getExpense>>
         > , 'initialData'
-      >, axios?: AxiosRequestConfig}
+      >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetDetails<TData = Awaited<ReturnType<typeof getDetails>>, TError = AxiosError<unknown>>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetails>>, TError, TData>>, axios?: AxiosRequestConfig}
+export function useGetExpense<TData = Awaited<ReturnType<typeof getExpense>>, TError = ErrorType<ApiErrorResponse>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExpense>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetDetails<TData = Awaited<ReturnType<typeof getDetails>>, TError = AxiosError<unknown>>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDetails>>, TError, TData>>, axios?: AxiosRequestConfig}
+export function useGetExpense<TData = Awaited<ReturnType<typeof getExpense>>, TError = ErrorType<ApiErrorResponse>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExpense>>, TError, TData>>, }
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetDetailsQueryOptions(id,options)
+  const queryOptions = getGetExpenseQueryOptions(id,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -483,52 +423,41 @@ export function useGetDetails<TData = Awaited<ReturnType<typeof getDetails>>, TE
 
 
 
-export const _delete = (
-    id: string, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ApiResponseDeleteExpenseResult>> => {
+export const deleteExpense = (
+    id: string,
+ signal?: AbortSignal
+) => {
 
 
-    return axios.delete(
-      `/api/v1/expenses/${id}`,options
-    );
-  }
-
-export const getDeleteUrl = (id: string,) => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/expenses/${id}`,
-    baseURL: '',
-
-
-  });
-}
+      return customInstance<ApiResponseDeleteExpenseResult>(
+      {url: `/api/v1/expenses/${id}`, method: 'DELETE', signal
+    },
+      );
+    }
 
 
 
 
-export const getDeleteMutationKey = () => ['_delete'] as const;
+export const getDeleteExpenseMutationKey = () => ['deleteExpense'] as const;
 
-export const getDeleteMutationOptions = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof _delete>>, TError,_DeleteMutationVariables, TContext>, axios?: AxiosRequestConfig}
-): UseMutationOptions<Awaited<ReturnType<typeof _delete>>, TError,_DeleteMutationVariables, TContext> => {
+export const getDeleteExpenseMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteExpense>>, TError,DeleteExpenseMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof deleteExpense>>, TError,DeleteExpenseMutationVariables, TContext> => {
 
-const mutationKey = getDeleteMutationKey();
-const {mutation: mutationOptions, axios: axiosOptions} = options ?
+const mutationKey = getDeleteExpenseMutationKey();
+const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, axios: undefined};
+      : {mutation: { mutationKey, }};
 
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof _delete>>, _DeleteMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteExpense>>, DeleteExpenseMutationVariables> = (props) => {
           const {id} = props ?? {};
 
-          return  _delete(id,axiosOptions)
+          return  deleteExpense(id,)
         }
 
 
@@ -538,69 +467,59 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type _DeleteMutationResult = NonNullable<Awaited<ReturnType<typeof _delete>>>
+    export type DeleteExpenseMutationResult = NonNullable<Awaited<ReturnType<typeof deleteExpense>>>
 
-    export type _DeleteMutationError = AxiosError<unknown>
-    export type _DeleteMutationVariables = {id: string}
+    export type DeleteExpenseMutationError = ErrorType<ApiErrorResponse>
+    export type DeleteExpenseMutationVariables = {id: string}
 
-    export const useDelete = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof _delete>>, TError,_DeleteMutationVariables, TContext>, axios?: AxiosRequestConfig}
+    export const useDeleteExpense = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteExpense>>, TError,DeleteExpenseMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof _delete>>,
+        Awaited<ReturnType<typeof deleteExpense>>,
         TError,
-        _DeleteMutationVariables,
+        DeleteExpenseMutationVariables,
         TContext
       > => {
-      return useMutation(getDeleteMutationOptions(options), queryClient);
+      return useMutation(getDeleteExpenseMutationOptions(options), queryClient);
     }
-    export const update1 = (
+    export const updateExpense = (
     id: string,
-    updateExpenseRequest: UpdateExpenseRequest, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ApiResponseUpdateExpenseResult>> => {
+    updateExpenseRequest: BodyType<UpdateExpenseRequest>,
+ signal?: AbortSignal
+) => {
 
 
-    return axios.patch(
-      `/api/v1/expenses/${id}`,
-      updateExpenseRequest,options
-    );
-  }
-
-export const getUpdate1Url = (id: string,) => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/expenses/${id}`,
-    baseURL: '',
-
-
-  });
-}
+      return customInstance<ApiResponseUpdateExpenseResult>(
+      {url: `/api/v1/expenses/${id}`, method: 'PATCH',
+      headers: {'Content-Type': 'application/json', },
+      data: updateExpenseRequest, signal
+    },
+      );
+    }
 
 
 
 
-export const getUpdate1MutationKey = () => ['update1'] as const;
+export const getUpdateExpenseMutationKey = () => ['updateExpense'] as const;
 
-export const getUpdate1MutationOptions = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof update1>>, TError,Update1MutationVariables, TContext>, axios?: AxiosRequestConfig}
-): UseMutationOptions<Awaited<ReturnType<typeof update1>>, TError,Update1MutationVariables, TContext> => {
+export const getUpdateExpenseMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateExpense>>, TError,UpdateExpenseMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof updateExpense>>, TError,UpdateExpenseMutationVariables, TContext> => {
 
-const mutationKey = getUpdate1MutationKey();
-const {mutation: mutationOptions, axios: axiosOptions} = options ?
+const mutationKey = getUpdateExpenseMutationKey();
+const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, axios: undefined};
+      : {mutation: { mutationKey, }};
 
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof update1>>, Update1MutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateExpense>>, UpdateExpenseMutationVariables> = (props) => {
           const {id,data} = props ?? {};
 
-          return  update1(id,data,axiosOptions)
+          return  updateExpense(id,data,)
         }
 
 
@@ -610,108 +529,96 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type Update1MutationResult = NonNullable<Awaited<ReturnType<typeof update1>>>
-    export type Update1MutationBody = UpdateExpenseRequest
-    export type Update1MutationError = AxiosError<unknown>
-    export type Update1MutationVariables = {id: string;data: UpdateExpenseRequest}
+    export type UpdateExpenseMutationResult = NonNullable<Awaited<ReturnType<typeof updateExpense>>>
+    export type UpdateExpenseMutationBody = BodyType<UpdateExpenseRequest>
+    export type UpdateExpenseMutationError = ErrorType<ApiErrorResponse>
+    export type UpdateExpenseMutationVariables = {id: string;data: BodyType<UpdateExpenseRequest>}
 
-    export const useUpdate1 = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof update1>>, TError,Update1MutationVariables, TContext>, axios?: AxiosRequestConfig}
+    export const useUpdateExpense = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateExpense>>, TError,UpdateExpenseMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof update1>>,
+        Awaited<ReturnType<typeof updateExpense>>,
         TError,
-        Update1MutationVariables,
+        UpdateExpenseMutationVariables,
         TContext
       > => {
-      return useMutation(getUpdate1MutationOptions(options), queryClient);
+      return useMutation(getUpdateExpenseMutationOptions(options), queryClient);
     }
-    export const getReportTrends = (
-    params?: GetReportTrendsParams, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ApiResponseGetExpenseReportTrendResult>> => {
+    export const getExpenseReportTrends = (
+    params?: GetExpenseReportTrendsParams,
+ signal?: AbortSignal
+) => {
 
 
-    return axios.get(
-      `/api/v1/expenses/reports/trends`,{
-    ...options,
-        params: {...params, ...options?.params},}
-    );
-  }
-
-export const getGetReportTrendsUrl = (params?: GetReportTrendsParams,) => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/expenses/reports/trends`,
-    baseURL: '',
-    params,
-
-  });
-}
+      return customInstance<ApiResponseGetExpenseReportTrendResult>(
+      {url: `/api/v1/expenses/reports/trends`, method: 'GET',
+        params, signal
+    },
+      );
+    }
 
 
 
 
-export const getGetReportTrendsQueryKey = (params?: GetReportTrendsParams,) => {
+export const getGetExpenseReportTrendsQueryKey = (params?: GetExpenseReportTrendsParams,) => {
     return [
     `/api/v1/expenses/reports/trends`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetReportTrendsQueryOptions = <TData = Awaited<ReturnType<typeof getReportTrends>>, TError = AxiosError<unknown>>(params?: GetReportTrendsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReportTrends>>, TError, TData>>, axios?: AxiosRequestConfig}
+export const getGetExpenseReportTrendsQueryOptions = <TData = Awaited<ReturnType<typeof getExpenseReportTrends>>, TError = ErrorType<ApiErrorResponse>>(params?: GetExpenseReportTrendsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExpenseReportTrends>>, TError, TData>>, }
 ) => {
 
-const {query: queryOptions, axios: axiosOptions} = options ?? {};
+const {query: queryOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetReportTrendsQueryKey(params);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getReportTrends>>> = ({ signal }) => getReportTrends(params, { signal, ...axiosOptions });
+  const queryKey =  queryOptions?.queryKey ?? getGetExpenseReportTrendsQueryKey(params);
 
 
 
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getExpenseReportTrends>>> = ({ signal }) => getExpenseReportTrends(params, signal);
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getReportTrends>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getExpenseReportTrends>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetReportTrendsQueryResult = NonNullable<Awaited<ReturnType<typeof getReportTrends>>>
-export type GetReportTrendsQueryError = AxiosError<unknown>
+export type GetExpenseReportTrendsQueryResult = NonNullable<Awaited<ReturnType<typeof getExpenseReportTrends>>>
+export type GetExpenseReportTrendsQueryError = ErrorType<ApiErrorResponse>
 
 
-export function useGetReportTrends<TData = Awaited<ReturnType<typeof getReportTrends>>, TError = AxiosError<unknown>>(
- params: undefined |  GetReportTrendsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReportTrends>>, TError, TData>> & Pick<
+export function useGetExpenseReportTrends<TData = Awaited<ReturnType<typeof getExpenseReportTrends>>, TError = ErrorType<ApiErrorResponse>>(
+ params: undefined |  GetExpenseReportTrendsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExpenseReportTrends>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getReportTrends>>,
+          Awaited<ReturnType<typeof getExpenseReportTrends>>,
           TError,
-          Awaited<ReturnType<typeof getReportTrends>>
+          Awaited<ReturnType<typeof getExpenseReportTrends>>
         > , 'initialData'
-      >, axios?: AxiosRequestConfig}
+      >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetReportTrends<TData = Awaited<ReturnType<typeof getReportTrends>>, TError = AxiosError<unknown>>(
- params?: GetReportTrendsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReportTrends>>, TError, TData>> & Pick<
+export function useGetExpenseReportTrends<TData = Awaited<ReturnType<typeof getExpenseReportTrends>>, TError = ErrorType<ApiErrorResponse>>(
+ params?: GetExpenseReportTrendsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExpenseReportTrends>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getReportTrends>>,
+          Awaited<ReturnType<typeof getExpenseReportTrends>>,
           TError,
-          Awaited<ReturnType<typeof getReportTrends>>
+          Awaited<ReturnType<typeof getExpenseReportTrends>>
         > , 'initialData'
-      >, axios?: AxiosRequestConfig}
+      >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetReportTrends<TData = Awaited<ReturnType<typeof getReportTrends>>, TError = AxiosError<unknown>>(
- params?: GetReportTrendsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReportTrends>>, TError, TData>>, axios?: AxiosRequestConfig}
+export function useGetExpenseReportTrends<TData = Awaited<ReturnType<typeof getExpenseReportTrends>>, TError = ErrorType<ApiErrorResponse>>(
+ params?: GetExpenseReportTrendsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExpenseReportTrends>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetReportTrends<TData = Awaited<ReturnType<typeof getReportTrends>>, TError = AxiosError<unknown>>(
- params?: GetReportTrendsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReportTrends>>, TError, TData>>, axios?: AxiosRequestConfig}
+export function useGetExpenseReportTrends<TData = Awaited<ReturnType<typeof getExpenseReportTrends>>, TError = ErrorType<ApiErrorResponse>>(
+ params?: GetExpenseReportTrendsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExpenseReportTrends>>, TError, TData>>, }
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetReportTrendsQueryOptions(params,options)
+  const queryOptions = getGetExpenseReportTrendsQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -723,93 +630,81 @@ export function useGetReportTrends<TData = Awaited<ReturnType<typeof getReportTr
 
 
 
-export const getReportOverview = (
-    params?: GetReportOverviewParams, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ApiResponseGetExpenseReportOverviewResult>> => {
+export const getExpenseReportOverview = (
+    params?: GetExpenseReportOverviewParams,
+ signal?: AbortSignal
+) => {
 
 
-    return axios.get(
-      `/api/v1/expenses/reports/overview`,{
-    ...options,
-        params: {...params, ...options?.params},}
-    );
-  }
-
-export const getGetReportOverviewUrl = (params?: GetReportOverviewParams,) => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/expenses/reports/overview`,
-    baseURL: '',
-    params,
-
-  });
-}
+      return customInstance<ApiResponseGetExpenseReportOverviewResult>(
+      {url: `/api/v1/expenses/reports/overview`, method: 'GET',
+        params, signal
+    },
+      );
+    }
 
 
 
 
-export const getGetReportOverviewQueryKey = (params?: GetReportOverviewParams,) => {
+export const getGetExpenseReportOverviewQueryKey = (params?: GetExpenseReportOverviewParams,) => {
     return [
     `/api/v1/expenses/reports/overview`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetReportOverviewQueryOptions = <TData = Awaited<ReturnType<typeof getReportOverview>>, TError = AxiosError<unknown>>(params?: GetReportOverviewParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReportOverview>>, TError, TData>>, axios?: AxiosRequestConfig}
+export const getGetExpenseReportOverviewQueryOptions = <TData = Awaited<ReturnType<typeof getExpenseReportOverview>>, TError = ErrorType<ApiErrorResponse>>(params?: GetExpenseReportOverviewParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExpenseReportOverview>>, TError, TData>>, }
 ) => {
 
-const {query: queryOptions, axios: axiosOptions} = options ?? {};
+const {query: queryOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetReportOverviewQueryKey(params);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getReportOverview>>> = ({ signal }) => getReportOverview(params, { signal, ...axiosOptions });
+  const queryKey =  queryOptions?.queryKey ?? getGetExpenseReportOverviewQueryKey(params);
 
 
 
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getExpenseReportOverview>>> = ({ signal }) => getExpenseReportOverview(params, signal);
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getReportOverview>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getExpenseReportOverview>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetReportOverviewQueryResult = NonNullable<Awaited<ReturnType<typeof getReportOverview>>>
-export type GetReportOverviewQueryError = AxiosError<unknown>
+export type GetExpenseReportOverviewQueryResult = NonNullable<Awaited<ReturnType<typeof getExpenseReportOverview>>>
+export type GetExpenseReportOverviewQueryError = ErrorType<ApiErrorResponse>
 
 
-export function useGetReportOverview<TData = Awaited<ReturnType<typeof getReportOverview>>, TError = AxiosError<unknown>>(
- params: undefined |  GetReportOverviewParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReportOverview>>, TError, TData>> & Pick<
+export function useGetExpenseReportOverview<TData = Awaited<ReturnType<typeof getExpenseReportOverview>>, TError = ErrorType<ApiErrorResponse>>(
+ params: undefined |  GetExpenseReportOverviewParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExpenseReportOverview>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getReportOverview>>,
+          Awaited<ReturnType<typeof getExpenseReportOverview>>,
           TError,
-          Awaited<ReturnType<typeof getReportOverview>>
+          Awaited<ReturnType<typeof getExpenseReportOverview>>
         > , 'initialData'
-      >, axios?: AxiosRequestConfig}
+      >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetReportOverview<TData = Awaited<ReturnType<typeof getReportOverview>>, TError = AxiosError<unknown>>(
- params?: GetReportOverviewParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReportOverview>>, TError, TData>> & Pick<
+export function useGetExpenseReportOverview<TData = Awaited<ReturnType<typeof getExpenseReportOverview>>, TError = ErrorType<ApiErrorResponse>>(
+ params?: GetExpenseReportOverviewParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExpenseReportOverview>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getReportOverview>>,
+          Awaited<ReturnType<typeof getExpenseReportOverview>>,
           TError,
-          Awaited<ReturnType<typeof getReportOverview>>
+          Awaited<ReturnType<typeof getExpenseReportOverview>>
         > , 'initialData'
-      >, axios?: AxiosRequestConfig}
+      >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetReportOverview<TData = Awaited<ReturnType<typeof getReportOverview>>, TError = AxiosError<unknown>>(
- params?: GetReportOverviewParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReportOverview>>, TError, TData>>, axios?: AxiosRequestConfig}
+export function useGetExpenseReportOverview<TData = Awaited<ReturnType<typeof getExpenseReportOverview>>, TError = ErrorType<ApiErrorResponse>>(
+ params?: GetExpenseReportOverviewParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExpenseReportOverview>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetReportOverview<TData = Awaited<ReturnType<typeof getReportOverview>>, TError = AxiosError<unknown>>(
- params?: GetReportOverviewParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReportOverview>>, TError, TData>>, axios?: AxiosRequestConfig}
+export function useGetExpenseReportOverview<TData = Awaited<ReturnType<typeof getExpenseReportOverview>>, TError = ErrorType<ApiErrorResponse>>(
+ params?: GetExpenseReportOverviewParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExpenseReportOverview>>, TError, TData>>, }
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetReportOverviewQueryOptions(params,options)
+  const queryOptions = getGetExpenseReportOverviewQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -821,93 +716,81 @@ export function useGetReportOverview<TData = Awaited<ReturnType<typeof getReport
 
 
 
-export const getReportCategories = (
-    params?: GetReportCategoriesParams, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ApiResponseGetExpenseReportCategoryResult>> => {
+export const getExpenseReportCategories = (
+    params?: GetExpenseReportCategoriesParams,
+ signal?: AbortSignal
+) => {
 
 
-    return axios.get(
-      `/api/v1/expenses/reports/categories`,{
-    ...options,
-        params: {...params, ...options?.params},}
-    );
-  }
-
-export const getGetReportCategoriesUrl = (params?: GetReportCategoriesParams,) => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/expenses/reports/categories`,
-    baseURL: '',
-    params,
-
-  });
-}
+      return customInstance<ApiResponseGetExpenseReportCategoryResult>(
+      {url: `/api/v1/expenses/reports/categories`, method: 'GET',
+        params, signal
+    },
+      );
+    }
 
 
 
 
-export const getGetReportCategoriesQueryKey = (params?: GetReportCategoriesParams,) => {
+export const getGetExpenseReportCategoriesQueryKey = (params?: GetExpenseReportCategoriesParams,) => {
     return [
     `/api/v1/expenses/reports/categories`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetReportCategoriesQueryOptions = <TData = Awaited<ReturnType<typeof getReportCategories>>, TError = AxiosError<unknown>>(params?: GetReportCategoriesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReportCategories>>, TError, TData>>, axios?: AxiosRequestConfig}
+export const getGetExpenseReportCategoriesQueryOptions = <TData = Awaited<ReturnType<typeof getExpenseReportCategories>>, TError = ErrorType<ApiErrorResponse>>(params?: GetExpenseReportCategoriesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExpenseReportCategories>>, TError, TData>>, }
 ) => {
 
-const {query: queryOptions, axios: axiosOptions} = options ?? {};
+const {query: queryOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetReportCategoriesQueryKey(params);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getReportCategories>>> = ({ signal }) => getReportCategories(params, { signal, ...axiosOptions });
+  const queryKey =  queryOptions?.queryKey ?? getGetExpenseReportCategoriesQueryKey(params);
 
 
 
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getExpenseReportCategories>>> = ({ signal }) => getExpenseReportCategories(params, signal);
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getReportCategories>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getExpenseReportCategories>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetReportCategoriesQueryResult = NonNullable<Awaited<ReturnType<typeof getReportCategories>>>
-export type GetReportCategoriesQueryError = AxiosError<unknown>
+export type GetExpenseReportCategoriesQueryResult = NonNullable<Awaited<ReturnType<typeof getExpenseReportCategories>>>
+export type GetExpenseReportCategoriesQueryError = ErrorType<ApiErrorResponse>
 
 
-export function useGetReportCategories<TData = Awaited<ReturnType<typeof getReportCategories>>, TError = AxiosError<unknown>>(
- params: undefined |  GetReportCategoriesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReportCategories>>, TError, TData>> & Pick<
+export function useGetExpenseReportCategories<TData = Awaited<ReturnType<typeof getExpenseReportCategories>>, TError = ErrorType<ApiErrorResponse>>(
+ params: undefined |  GetExpenseReportCategoriesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExpenseReportCategories>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getReportCategories>>,
+          Awaited<ReturnType<typeof getExpenseReportCategories>>,
           TError,
-          Awaited<ReturnType<typeof getReportCategories>>
+          Awaited<ReturnType<typeof getExpenseReportCategories>>
         > , 'initialData'
-      >, axios?: AxiosRequestConfig}
+      >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetReportCategories<TData = Awaited<ReturnType<typeof getReportCategories>>, TError = AxiosError<unknown>>(
- params?: GetReportCategoriesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReportCategories>>, TError, TData>> & Pick<
+export function useGetExpenseReportCategories<TData = Awaited<ReturnType<typeof getExpenseReportCategories>>, TError = ErrorType<ApiErrorResponse>>(
+ params?: GetExpenseReportCategoriesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExpenseReportCategories>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getReportCategories>>,
+          Awaited<ReturnType<typeof getExpenseReportCategories>>,
           TError,
-          Awaited<ReturnType<typeof getReportCategories>>
+          Awaited<ReturnType<typeof getExpenseReportCategories>>
         > , 'initialData'
-      >, axios?: AxiosRequestConfig}
+      >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetReportCategories<TData = Awaited<ReturnType<typeof getReportCategories>>, TError = AxiosError<unknown>>(
- params?: GetReportCategoriesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReportCategories>>, TError, TData>>, axios?: AxiosRequestConfig}
+export function useGetExpenseReportCategories<TData = Awaited<ReturnType<typeof getExpenseReportCategories>>, TError = ErrorType<ApiErrorResponse>>(
+ params?: GetExpenseReportCategoriesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExpenseReportCategories>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetReportCategories<TData = Awaited<ReturnType<typeof getReportCategories>>, TError = AxiosError<unknown>>(
- params?: GetReportCategoriesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReportCategories>>, TError, TData>>, axios?: AxiosRequestConfig}
+export function useGetExpenseReportCategories<TData = Awaited<ReturnType<typeof getExpenseReportCategories>>, TError = ErrorType<ApiErrorResponse>>(
+ params?: GetExpenseReportCategoriesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getExpenseReportCategories>>, TError, TData>>, }
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetReportCategoriesQueryOptions(params,options)
+  const queryOptions = getGetExpenseReportCategoriesQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -919,93 +802,81 @@ export function useGetReportCategories<TData = Awaited<ReturnType<typeof getRepo
 
 
 
-export const searchArchived = (
-    params?: SearchArchivedParams, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ApiResponseSearchArchivedExpensesResult>> => {
+export const searchArchivedExpenses = (
+    params?: SearchArchivedExpensesParams,
+ signal?: AbortSignal
+) => {
 
 
-    return axios.get(
-      `/api/v1/expenses/archived`,{
-    ...options,
-        params: {...params, ...options?.params},}
-    );
-  }
-
-export const getSearchArchivedUrl = (params?: SearchArchivedParams,) => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/expenses/archived`,
-    baseURL: '',
-    params,
-
-  });
-}
+      return customInstance<ApiResponseSearchArchivedExpensesResult>(
+      {url: `/api/v1/expenses/archived`, method: 'GET',
+        params, signal
+    },
+      );
+    }
 
 
 
 
-export const getSearchArchivedQueryKey = (params?: SearchArchivedParams,) => {
+export const getSearchArchivedExpensesQueryKey = (params?: SearchArchivedExpensesParams,) => {
     return [
     `/api/v1/expenses/archived`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getSearchArchivedQueryOptions = <TData = Awaited<ReturnType<typeof searchArchived>>, TError = AxiosError<unknown>>(params?: SearchArchivedParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof searchArchived>>, TError, TData>>, axios?: AxiosRequestConfig}
+export const getSearchArchivedExpensesQueryOptions = <TData = Awaited<ReturnType<typeof searchArchivedExpenses>>, TError = ErrorType<ApiErrorResponse>>(params?: SearchArchivedExpensesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof searchArchivedExpenses>>, TError, TData>>, }
 ) => {
 
-const {query: queryOptions, axios: axiosOptions} = options ?? {};
+const {query: queryOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getSearchArchivedQueryKey(params);
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof searchArchived>>> = ({ signal }) => searchArchived(params, { signal, ...axiosOptions });
+  const queryKey =  queryOptions?.queryKey ?? getSearchArchivedExpensesQueryKey(params);
 
 
 
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof searchArchivedExpenses>>> = ({ signal }) => searchArchivedExpenses(params, signal);
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof searchArchived>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof searchArchivedExpenses>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type SearchArchivedQueryResult = NonNullable<Awaited<ReturnType<typeof searchArchived>>>
-export type SearchArchivedQueryError = AxiosError<unknown>
+export type SearchArchivedExpensesQueryResult = NonNullable<Awaited<ReturnType<typeof searchArchivedExpenses>>>
+export type SearchArchivedExpensesQueryError = ErrorType<ApiErrorResponse>
 
 
-export function useSearchArchived<TData = Awaited<ReturnType<typeof searchArchived>>, TError = AxiosError<unknown>>(
- params: undefined |  SearchArchivedParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof searchArchived>>, TError, TData>> & Pick<
+export function useSearchArchivedExpenses<TData = Awaited<ReturnType<typeof searchArchivedExpenses>>, TError = ErrorType<ApiErrorResponse>>(
+ params: undefined |  SearchArchivedExpensesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof searchArchivedExpenses>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof searchArchived>>,
+          Awaited<ReturnType<typeof searchArchivedExpenses>>,
           TError,
-          Awaited<ReturnType<typeof searchArchived>>
+          Awaited<ReturnType<typeof searchArchivedExpenses>>
         > , 'initialData'
-      >, axios?: AxiosRequestConfig}
+      >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useSearchArchived<TData = Awaited<ReturnType<typeof searchArchived>>, TError = AxiosError<unknown>>(
- params?: SearchArchivedParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof searchArchived>>, TError, TData>> & Pick<
+export function useSearchArchivedExpenses<TData = Awaited<ReturnType<typeof searchArchivedExpenses>>, TError = ErrorType<ApiErrorResponse>>(
+ params?: SearchArchivedExpensesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof searchArchivedExpenses>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof searchArchived>>,
+          Awaited<ReturnType<typeof searchArchivedExpenses>>,
           TError,
-          Awaited<ReturnType<typeof searchArchived>>
+          Awaited<ReturnType<typeof searchArchivedExpenses>>
         > , 'initialData'
-      >, axios?: AxiosRequestConfig}
+      >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useSearchArchived<TData = Awaited<ReturnType<typeof searchArchived>>, TError = AxiosError<unknown>>(
- params?: SearchArchivedParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof searchArchived>>, TError, TData>>, axios?: AxiosRequestConfig}
+export function useSearchArchivedExpenses<TData = Awaited<ReturnType<typeof searchArchivedExpenses>>, TError = ErrorType<ApiErrorResponse>>(
+ params?: SearchArchivedExpensesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof searchArchivedExpenses>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useSearchArchived<TData = Awaited<ReturnType<typeof searchArchived>>, TError = AxiosError<unknown>>(
- params?: SearchArchivedParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof searchArchived>>, TError, TData>>, axios?: AxiosRequestConfig}
+export function useSearchArchivedExpenses<TData = Awaited<ReturnType<typeof searchArchivedExpenses>>, TError = ErrorType<ApiErrorResponse>>(
+ params?: SearchArchivedExpensesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof searchArchivedExpenses>>, TError, TData>>, }
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getSearchArchivedQueryOptions(params,options)
+  const queryOptions = getSearchArchivedExpensesQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -1017,52 +888,41 @@ export function useSearchArchived<TData = Awaited<ReturnType<typeof searchArchiv
 
 
 
-export const archive = (
-    id: string, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ApiResponseArchiveExpenseResult>> => {
+export const archiveExpense = (
+    id: string,
+ signal?: AbortSignal
+) => {
 
 
-    return axios.delete(
-      `/api/v1/expenses/archive/${id}`,options
-    );
-  }
-
-export const getArchiveUrl = (id: string,) => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/expenses/archive/${id}`,
-    baseURL: '',
-
-
-  });
-}
+      return customInstance<ApiResponseArchiveExpenseResult>(
+      {url: `/api/v1/expenses/archive/${id}`, method: 'DELETE', signal
+    },
+      );
+    }
 
 
 
 
-export const getArchiveMutationKey = () => ['archive'] as const;
+export const getArchiveExpenseMutationKey = () => ['archiveExpense'] as const;
 
-export const getArchiveMutationOptions = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof archive>>, TError,ArchiveMutationVariables, TContext>, axios?: AxiosRequestConfig}
-): UseMutationOptions<Awaited<ReturnType<typeof archive>>, TError,ArchiveMutationVariables, TContext> => {
+export const getArchiveExpenseMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof archiveExpense>>, TError,ArchiveExpenseMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof archiveExpense>>, TError,ArchiveExpenseMutationVariables, TContext> => {
 
-const mutationKey = getArchiveMutationKey();
-const {mutation: mutationOptions, axios: axiosOptions} = options ?
+const mutationKey = getArchiveExpenseMutationKey();
+const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, axios: undefined};
+      : {mutation: { mutationKey, }};
 
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof archive>>, ArchiveMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof archiveExpense>>, ArchiveExpenseMutationVariables> = (props) => {
           const {id} = props ?? {};
 
-          return  archive(id,axiosOptions)
+          return  archiveExpense(id,)
         }
 
 
@@ -1072,18 +932,18 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type ArchiveMutationResult = NonNullable<Awaited<ReturnType<typeof archive>>>
+    export type ArchiveExpenseMutationResult = NonNullable<Awaited<ReturnType<typeof archiveExpense>>>
 
-    export type ArchiveMutationError = AxiosError<unknown>
-    export type ArchiveMutationVariables = {id: string}
+    export type ArchiveExpenseMutationError = ErrorType<ApiErrorResponse>
+    export type ArchiveExpenseMutationVariables = {id: string}
 
-    export const useArchive = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof archive>>, TError,ArchiveMutationVariables, TContext>, axios?: AxiosRequestConfig}
+    export const useArchiveExpense = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof archiveExpense>>, TError,ArchiveExpenseMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof archive>>,
+        Awaited<ReturnType<typeof archiveExpense>>,
         TError,
-        ArchiveMutationVariables,
+        ArchiveExpenseMutationVariables,
         TContext
       > => {
-      return useMutation(getArchiveMutationOptions(options), queryClient);
+      return useMutation(getArchiveExpenseMutationOptions(options), queryClient);
     }

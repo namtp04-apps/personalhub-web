@@ -11,6 +11,13 @@ export default defineConfig({
       schemas: "./src/models",
       client: "react-query",
       httpClient: "axios",
+      override: {
+        mutator: {
+          path: './src/mutator/custom-instance.ts',
+          name: "customInstance"
+        }
+      }
     },
+  
   },
 });

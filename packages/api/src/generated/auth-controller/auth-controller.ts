@@ -5,32 +5,17 @@
  * OpenAPI spec version: v1
  */
 import {
-  useMutation,
-  useQuery
+  useMutation
 } from '@tanstack/react-query';
 import type {
-  DataTag,
-  DefinedInitialDataOptions,
-  DefinedUseQueryResult,
   MutationFunction,
   QueryClient,
-  QueryFunction,
-  QueryKey,
-  UndefinedInitialDataOptions,
   UseMutationOptions,
-  UseMutationResult,
-  UseQueryOptions,
-  UseQueryResult
+  UseMutationResult
 } from '@tanstack/react-query';
 
-import axios from 'axios';
 import type {
-  AxiosError,
-  AxiosRequestConfig,
-  AxiosResponse
-} from 'axios';
-
-import type {
+  ApiErrorResponse,
   ApiResponseAuthResponse,
   ApiResponseRegisterUseCaseResult,
   ApiResponseString,
@@ -44,6 +29,8 @@ import type {
   VerifyRegistrationRequest
 } from '../../models';
 
+import { customInstance } from '../../mutator/custom-instance';
+import type { ErrorType , BodyType } from '../../mutator/custom-instance';
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
@@ -52,60 +39,35 @@ type AwaitedInput<T> = PromiseLike<T> | T;
 
 
 
-const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKey: K } => {
-  const result = { queryKey } as T & { queryKey: K };
-  for (const key of Object.keys(query)) {
-    // The explicit queryKey always wins, matching the previous
-    // `{ ...query, queryKey }` spread where it was set last.
-    if (key === 'queryKey') continue;
-    Object.defineProperty(result, key, {
-      enumerable: true,
-      configurable: true,
-      get: () => (query as Record<string, unknown>)[key],
-    });
-  }
-  return result;
-};
-
 export const resetForgotPassword = (
-    forgotPasswordResetRequest: ForgotPasswordResetRequest, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ApiResponseString>> => {
+    forgotPasswordResetRequest: BodyType<ForgotPasswordResetRequest>,
+ signal?: AbortSignal
+) => {
 
 
-    return axios.put(
-      `/api/v1/auth/forgot-password/reset`,
-      forgotPasswordResetRequest,options
-    );
-  }
-
-export const getResetForgotPasswordUrl = () => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/auth/forgot-password/reset`,
-    baseURL: '',
-
-
-  });
-}
+      return customInstance<ApiResponseString>(
+      {url: `/api/v1/auth/forgot-password/reset`, method: 'PUT',
+      headers: {'Content-Type': 'application/json', },
+      data: forgotPasswordResetRequest, signal
+    },
+      );
+    }
 
 
 
 
 export const getResetForgotPasswordMutationKey = () => ['resetForgotPassword'] as const;
 
-export const getResetForgotPasswordMutationOptions = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resetForgotPassword>>, TError,ResetForgotPasswordMutationVariables, TContext>, axios?: AxiosRequestConfig}
+export const getResetForgotPasswordMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resetForgotPassword>>, TError,ResetForgotPasswordMutationVariables, TContext>, }
 ): UseMutationOptions<Awaited<ReturnType<typeof resetForgotPassword>>, TError,ResetForgotPasswordMutationVariables, TContext> => {
 
 const mutationKey = getResetForgotPasswordMutationKey();
-const {mutation: mutationOptions, axios: axiosOptions} = options ?
+const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, axios: undefined};
+      : {mutation: { mutationKey, }};
 
 
 
@@ -113,7 +75,7 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof resetForgotPassword>>, ResetForgotPasswordMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  resetForgotPassword(data,axiosOptions)
+          return  resetForgotPassword(data,)
         }
 
 
@@ -124,12 +86,12 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type ResetForgotPasswordMutationResult = NonNullable<Awaited<ReturnType<typeof resetForgotPassword>>>
-    export type ResetForgotPasswordMutationBody = ForgotPasswordResetRequest
-    export type ResetForgotPasswordMutationError = AxiosError<unknown>
-    export type ResetForgotPasswordMutationVariables = {data: ForgotPasswordResetRequest}
+    export type ResetForgotPasswordMutationBody = BodyType<ForgotPasswordResetRequest>
+    export type ResetForgotPasswordMutationError = ErrorType<ApiErrorResponse>
+    export type ResetForgotPasswordMutationVariables = {data: BodyType<ForgotPasswordResetRequest>}
 
-    export const useResetForgotPassword = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resetForgotPassword>>, TError,ResetForgotPasswordMutationVariables, TContext>, axios?: AxiosRequestConfig}
+    export const useResetForgotPassword = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resetForgotPassword>>, TError,ResetForgotPasswordMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof resetForgotPassword>>,
         TError,
@@ -139,44 +101,34 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
       return useMutation(getResetForgotPasswordMutationOptions(options), queryClient);
     }
     export const verifyRegistration = (
-    verifyRegistrationRequest: VerifyRegistrationRequest, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ApiResponseVerifyRegistrationResponse>> => {
+    verifyRegistrationRequest: BodyType<VerifyRegistrationRequest>,
+ signal?: AbortSignal
+) => {
 
 
-    return axios.post(
-      `/api/v1/auth/verify-registration`,
-      verifyRegistrationRequest,options
-    );
-  }
-
-export const getVerifyRegistrationUrl = () => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/auth/verify-registration`,
-    baseURL: '',
-
-
-  });
-}
+      return customInstance<ApiResponseVerifyRegistrationResponse>(
+      {url: `/api/v1/auth/verify-registration`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: verifyRegistrationRequest, signal
+    },
+      );
+    }
 
 
 
 
 export const getVerifyRegistrationMutationKey = () => ['verifyRegistration'] as const;
 
-export const getVerifyRegistrationMutationOptions = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyRegistration>>, TError,VerifyRegistrationMutationVariables, TContext>, axios?: AxiosRequestConfig}
+export const getVerifyRegistrationMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyRegistration>>, TError,VerifyRegistrationMutationVariables, TContext>, }
 ): UseMutationOptions<Awaited<ReturnType<typeof verifyRegistration>>, TError,VerifyRegistrationMutationVariables, TContext> => {
 
 const mutationKey = getVerifyRegistrationMutationKey();
-const {mutation: mutationOptions, axios: axiosOptions} = options ?
+const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, axios: undefined};
+      : {mutation: { mutationKey, }};
 
 
 
@@ -184,7 +136,7 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof verifyRegistration>>, VerifyRegistrationMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  verifyRegistration(data,axiosOptions)
+          return  verifyRegistration(data,)
         }
 
 
@@ -195,12 +147,12 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type VerifyRegistrationMutationResult = NonNullable<Awaited<ReturnType<typeof verifyRegistration>>>
-    export type VerifyRegistrationMutationBody = VerifyRegistrationRequest
-    export type VerifyRegistrationMutationError = AxiosError<unknown>
-    export type VerifyRegistrationMutationVariables = {data: VerifyRegistrationRequest}
+    export type VerifyRegistrationMutationBody = BodyType<VerifyRegistrationRequest>
+    export type VerifyRegistrationMutationError = ErrorType<ApiErrorResponse>
+    export type VerifyRegistrationMutationVariables = {data: BodyType<VerifyRegistrationRequest>}
 
-    export const useVerifyRegistration = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyRegistration>>, TError,VerifyRegistrationMutationVariables, TContext>, axios?: AxiosRequestConfig}
+    export const useVerifyRegistration = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyRegistration>>, TError,VerifyRegistrationMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof verifyRegistration>>,
         TError,
@@ -210,44 +162,34 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
       return useMutation(getVerifyRegistrationMutationOptions(options), queryClient);
     }
     export const resendVerifyRegistration = (
-    resendVerifyRegistrationRequest: ResendVerifyRegistrationRequest, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ApiResponseString>> => {
+    resendVerifyRegistrationRequest: BodyType<ResendVerifyRegistrationRequest>,
+ signal?: AbortSignal
+) => {
 
 
-    return axios.post(
-      `/api/v1/auth/verify-registration/resend`,
-      resendVerifyRegistrationRequest,options
-    );
-  }
-
-export const getResendVerifyRegistrationUrl = () => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/auth/verify-registration/resend`,
-    baseURL: '',
-
-
-  });
-}
+      return customInstance<ApiResponseString>(
+      {url: `/api/v1/auth/verify-registration/resend`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: resendVerifyRegistrationRequest, signal
+    },
+      );
+    }
 
 
 
 
 export const getResendVerifyRegistrationMutationKey = () => ['resendVerifyRegistration'] as const;
 
-export const getResendVerifyRegistrationMutationOptions = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resendVerifyRegistration>>, TError,ResendVerifyRegistrationMutationVariables, TContext>, axios?: AxiosRequestConfig}
+export const getResendVerifyRegistrationMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resendVerifyRegistration>>, TError,ResendVerifyRegistrationMutationVariables, TContext>, }
 ): UseMutationOptions<Awaited<ReturnType<typeof resendVerifyRegistration>>, TError,ResendVerifyRegistrationMutationVariables, TContext> => {
 
 const mutationKey = getResendVerifyRegistrationMutationKey();
-const {mutation: mutationOptions, axios: axiosOptions} = options ?
+const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, axios: undefined};
+      : {mutation: { mutationKey, }};
 
 
 
@@ -255,7 +197,7 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof resendVerifyRegistration>>, ResendVerifyRegistrationMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  resendVerifyRegistration(data,axiosOptions)
+          return  resendVerifyRegistration(data,)
         }
 
 
@@ -266,12 +208,12 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type ResendVerifyRegistrationMutationResult = NonNullable<Awaited<ReturnType<typeof resendVerifyRegistration>>>
-    export type ResendVerifyRegistrationMutationBody = ResendVerifyRegistrationRequest
-    export type ResendVerifyRegistrationMutationError = AxiosError<unknown>
-    export type ResendVerifyRegistrationMutationVariables = {data: ResendVerifyRegistrationRequest}
+    export type ResendVerifyRegistrationMutationBody = BodyType<ResendVerifyRegistrationRequest>
+    export type ResendVerifyRegistrationMutationError = ErrorType<ApiErrorResponse>
+    export type ResendVerifyRegistrationMutationVariables = {data: BodyType<ResendVerifyRegistrationRequest>}
 
-    export const useResendVerifyRegistration = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resendVerifyRegistration>>, TError,ResendVerifyRegistrationMutationVariables, TContext>, axios?: AxiosRequestConfig}
+    export const useResendVerifyRegistration = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resendVerifyRegistration>>, TError,ResendVerifyRegistrationMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof resendVerifyRegistration>>,
         TError,
@@ -281,44 +223,34 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
       return useMutation(getResendVerifyRegistrationMutationOptions(options), queryClient);
     }
     export const register = (
-    registerRequest: RegisterRequest, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ApiResponseRegisterUseCaseResult>> => {
+    registerRequest: BodyType<RegisterRequest>,
+ signal?: AbortSignal
+) => {
 
 
-    return axios.post(
-      `/api/v1/auth/register`,
-      registerRequest,options
-    );
-  }
-
-export const getRegisterUrl = () => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/auth/register`,
-    baseURL: '',
-
-
-  });
-}
+      return customInstance<ApiResponseRegisterUseCaseResult>(
+      {url: `/api/v1/auth/register`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: registerRequest, signal
+    },
+      );
+    }
 
 
 
 
 export const getRegisterMutationKey = () => ['register'] as const;
 
-export const getRegisterMutationOptions = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof register>>, TError,RegisterMutationVariables, TContext>, axios?: AxiosRequestConfig}
+export const getRegisterMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof register>>, TError,RegisterMutationVariables, TContext>, }
 ): UseMutationOptions<Awaited<ReturnType<typeof register>>, TError,RegisterMutationVariables, TContext> => {
 
 const mutationKey = getRegisterMutationKey();
-const {mutation: mutationOptions, axios: axiosOptions} = options ?
+const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, axios: undefined};
+      : {mutation: { mutationKey, }};
 
 
 
@@ -326,7 +258,7 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof register>>, RegisterMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  register(data,axiosOptions)
+          return  register(data,)
         }
 
 
@@ -337,12 +269,12 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type RegisterMutationResult = NonNullable<Awaited<ReturnType<typeof register>>>
-    export type RegisterMutationBody = RegisterRequest
-    export type RegisterMutationError = AxiosError<unknown>
-    export type RegisterMutationVariables = {data: RegisterRequest}
+    export type RegisterMutationBody = BodyType<RegisterRequest>
+    export type RegisterMutationError = ErrorType<ApiErrorResponse>
+    export type RegisterMutationVariables = {data: BodyType<RegisterRequest>}
 
-    export const useRegister = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof register>>, TError,RegisterMutationVariables, TContext>, axios?: AxiosRequestConfig}
+    export const useRegister = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof register>>, TError,RegisterMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof register>>,
         TError,
@@ -352,44 +284,32 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
       return useMutation(getRegisterMutationOptions(options), queryClient);
     }
     export const refreshToken = (
-     options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ApiResponseAuthResponse>> => {
+
+ signal?: AbortSignal
+) => {
 
 
-    return axios.post(
-      `/api/v1/auth/refresh-token`,
-      undefined,options
-    );
-  }
-
-export const getRefreshTokenUrl = () => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/auth/refresh-token`,
-    baseURL: '',
-
-
-  });
-}
+      return customInstance<ApiResponseAuthResponse>(
+      {url: `/api/v1/auth/refresh-token`, method: 'POST', signal
+    },
+      );
+    }
 
 
 
 
 export const getRefreshTokenMutationKey = () => ['refreshToken'] as const;
 
-export const getRefreshTokenMutationOptions = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof refreshToken>>, TError,void, TContext>, axios?: AxiosRequestConfig}
+export const getRefreshTokenMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof refreshToken>>, TError,void, TContext>, }
 ): UseMutationOptions<Awaited<ReturnType<typeof refreshToken>>, TError,void, TContext> => {
 
 const mutationKey = getRefreshTokenMutationKey();
-const {mutation: mutationOptions, axios: axiosOptions} = options ?
+const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, axios: undefined};
+      : {mutation: { mutationKey, }};
 
 
 
@@ -397,7 +317,7 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof refreshToken>>, void> = () => {
 
 
-          return  refreshToken(axiosOptions)
+          return  refreshToken()
         }
 
 
@@ -409,11 +329,11 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
 
     export type RefreshTokenMutationResult = NonNullable<Awaited<ReturnType<typeof refreshToken>>>
 
-    export type RefreshTokenMutationError = AxiosError<unknown>
+    export type RefreshTokenMutationError = ErrorType<ApiErrorResponse>
 
 
-    export const useRefreshToken = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof refreshToken>>, TError,void, TContext>, axios?: AxiosRequestConfig}
+    export const useRefreshToken = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof refreshToken>>, TError,void, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof refreshToken>>,
         TError,
@@ -423,44 +343,32 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
       return useMutation(getRefreshTokenMutationOptions(options), queryClient);
     }
     export const logout = (
-     options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ApiResponseString>> => {
+
+ signal?: AbortSignal
+) => {
 
 
-    return axios.post(
-      `/api/v1/auth/logout`,
-      undefined,options
-    );
-  }
-
-export const getLogoutUrl = () => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/auth/logout`,
-    baseURL: '',
-
-
-  });
-}
+      return customInstance<ApiResponseString>(
+      {url: `/api/v1/auth/logout`, method: 'POST', signal
+    },
+      );
+    }
 
 
 
 
 export const getLogoutMutationKey = () => ['logout'] as const;
 
-export const getLogoutMutationOptions = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof logout>>, TError,void, TContext>, axios?: AxiosRequestConfig}
+export const getLogoutMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof logout>>, TError,void, TContext>, }
 ): UseMutationOptions<Awaited<ReturnType<typeof logout>>, TError,void, TContext> => {
 
 const mutationKey = getLogoutMutationKey();
-const {mutation: mutationOptions, axios: axiosOptions} = options ?
+const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, axios: undefined};
+      : {mutation: { mutationKey, }};
 
 
 
@@ -468,7 +376,7 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof logout>>, void> = () => {
 
 
-          return  logout(axiosOptions)
+          return  logout()
         }
 
 
@@ -480,11 +388,11 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
 
     export type LogoutMutationResult = NonNullable<Awaited<ReturnType<typeof logout>>>
 
-    export type LogoutMutationError = AxiosError<unknown>
+    export type LogoutMutationError = ErrorType<ApiErrorResponse>
 
 
-    export const useLogout = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof logout>>, TError,void, TContext>, axios?: AxiosRequestConfig}
+    export const useLogout = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof logout>>, TError,void, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof logout>>,
         TError,
@@ -494,44 +402,34 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
       return useMutation(getLogoutMutationOptions(options), queryClient);
     }
     export const login = (
-    loginRequest: LoginRequest, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ApiResponseAuthResponse>> => {
+    loginRequest: BodyType<LoginRequest>,
+ signal?: AbortSignal
+) => {
 
 
-    return axios.post(
-      `/api/v1/auth/login`,
-      loginRequest,options
-    );
-  }
-
-export const getLoginUrl = () => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/auth/login`,
-    baseURL: '',
-
-
-  });
-}
+      return customInstance<ApiResponseAuthResponse>(
+      {url: `/api/v1/auth/login`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: loginRequest, signal
+    },
+      );
+    }
 
 
 
 
 export const getLoginMutationKey = () => ['login'] as const;
 
-export const getLoginMutationOptions = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof login>>, TError,LoginMutationVariables, TContext>, axios?: AxiosRequestConfig}
+export const getLoginMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof login>>, TError,LoginMutationVariables, TContext>, }
 ): UseMutationOptions<Awaited<ReturnType<typeof login>>, TError,LoginMutationVariables, TContext> => {
 
 const mutationKey = getLoginMutationKey();
-const {mutation: mutationOptions, axios: axiosOptions} = options ?
+const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, axios: undefined};
+      : {mutation: { mutationKey, }};
 
 
 
@@ -539,7 +437,7 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof login>>, LoginMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  login(data,axiosOptions)
+          return  login(data,)
         }
 
 
@@ -550,12 +448,12 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type LoginMutationResult = NonNullable<Awaited<ReturnType<typeof login>>>
-    export type LoginMutationBody = LoginRequest
-    export type LoginMutationError = AxiosError<unknown>
-    export type LoginMutationVariables = {data: LoginRequest}
+    export type LoginMutationBody = BodyType<LoginRequest>
+    export type LoginMutationError = ErrorType<ApiErrorResponse>
+    export type LoginMutationVariables = {data: BodyType<LoginRequest>}
 
-    export const useLogin = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof login>>, TError,LoginMutationVariables, TContext>, axios?: AxiosRequestConfig}
+    export const useLogin = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof login>>, TError,LoginMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof login>>,
         TError,
@@ -564,242 +462,125 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
       > => {
       return useMutation(getLoginMutationOptions(options), queryClient);
     }
-    export const requestResetPassword = (
-    forgotPasswordRequest: ForgotPasswordRequest, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ApiResponseString>> => {
-
-
-    return axios.post(
-      `/api/v1/auth/forgot-password`,
-      forgotPasswordRequest,options
-    );
-  }
-
-export const getRequestResetPasswordUrl = () => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/auth/forgot-password`,
-    baseURL: '',
-
-
-  });
-}
-
-
-
-
-export const getRequestResetPasswordMutationKey = () => ['requestResetPassword'] as const;
-
-export const getRequestResetPasswordMutationOptions = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestResetPassword>>, TError,RequestResetPasswordMutationVariables, TContext>, axios?: AxiosRequestConfig}
-): UseMutationOptions<Awaited<ReturnType<typeof requestResetPassword>>, TError,RequestResetPasswordMutationVariables, TContext> => {
-
-const mutationKey = getRequestResetPasswordMutationKey();
-const {mutation: mutationOptions, axios: axiosOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, axios: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof requestResetPassword>>, RequestResetPasswordMutationVariables> = (props) => {
-          const {data} = props ?? {};
-
-          return  requestResetPassword(data,axiosOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type RequestResetPasswordMutationResult = NonNullable<Awaited<ReturnType<typeof requestResetPassword>>>
-    export type RequestResetPasswordMutationBody = ForgotPasswordRequest
-    export type RequestResetPasswordMutationError = AxiosError<unknown>
-    export type RequestResetPasswordMutationVariables = {data: ForgotPasswordRequest}
-
-    export const useRequestResetPassword = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestResetPassword>>, TError,RequestResetPasswordMutationVariables, TContext>, axios?: AxiosRequestConfig}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof requestResetPassword>>,
-        TError,
-        RequestResetPasswordMutationVariables,
-        TContext
-      > => {
-      return useMutation(getRequestResetPasswordMutationOptions(options), queryClient);
-    }
-    export const requestResetPassword1 = (
-    forgotPasswordVerifyRequest: ForgotPasswordVerifyRequest, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ApiResponseString>> => {
-
-
-    return axios.post(
-      `/api/v1/auth/forgot-password/verify`,
-      forgotPasswordVerifyRequest,options
-    );
-  }
-
-export const getRequestResetPassword1Url = () => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/auth/forgot-password/verify`,
-    baseURL: '',
-
-
-  });
-}
-
-
-
-
-export const getRequestResetPassword1MutationKey = () => ['requestResetPassword1'] as const;
-
-export const getRequestResetPassword1MutationOptions = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestResetPassword1>>, TError,RequestResetPassword1MutationVariables, TContext>, axios?: AxiosRequestConfig}
-): UseMutationOptions<Awaited<ReturnType<typeof requestResetPassword1>>, TError,RequestResetPassword1MutationVariables, TContext> => {
-
-const mutationKey = getRequestResetPassword1MutationKey();
-const {mutation: mutationOptions, axios: axiosOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, axios: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof requestResetPassword1>>, RequestResetPassword1MutationVariables> = (props) => {
-          const {data} = props ?? {};
-
-          return  requestResetPassword1(data,axiosOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type RequestResetPassword1MutationResult = NonNullable<Awaited<ReturnType<typeof requestResetPassword1>>>
-    export type RequestResetPassword1MutationBody = ForgotPasswordVerifyRequest
-    export type RequestResetPassword1MutationError = AxiosError<unknown>
-    export type RequestResetPassword1MutationVariables = {data: ForgotPasswordVerifyRequest}
-
-    export const useRequestResetPassword1 = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestResetPassword1>>, TError,RequestResetPassword1MutationVariables, TContext>, axios?: AxiosRequestConfig}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof requestResetPassword1>>,
-        TError,
-        RequestResetPassword1MutationVariables,
-        TContext
-      > => {
-      return useMutation(getRequestResetPassword1MutationOptions(options), queryClient);
-    }
-    export const getDeviceId = (
-     options?: AxiosRequestConfig
- ): Promise<AxiosResponse<string>> => {
-
-
-    return axios.get(
-      `/api/v1/auth/test`,{
-    ...options,}
-    );
-  }
-
-export const getGetDeviceIdUrl = () => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/auth/test`,
-    baseURL: '',
-
-
-  });
-}
-
-
-
-
-export const getGetDeviceIdQueryKey = () => {
-    return [
-    `/api/v1/auth/test`
-    ] as const;
-    }
-
-
-export const getGetDeviceIdQueryOptions = <TData = Awaited<ReturnType<typeof getDeviceId>>, TError = AxiosError<unknown>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeviceId>>, TError, TData>>, axios?: AxiosRequestConfig}
+    export const requestForgotPassword = (
+    forgotPasswordRequest: BodyType<ForgotPasswordRequest>,
+ signal?: AbortSignal
 ) => {
 
-const {query: queryOptions, axios: axiosOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetDeviceIdQueryKey();
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDeviceId>>> = ({ signal }) => getDeviceId({ signal, ...axiosOptions });
-
-
-
+      return customInstance<ApiResponseString>(
+      {url: `/api/v1/auth/forgot-password`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: forgotPasswordRequest, signal
+    },
+      );
+    }
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDeviceId>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type GetDeviceIdQueryResult = NonNullable<Awaited<ReturnType<typeof getDeviceId>>>
-export type GetDeviceIdQueryError = AxiosError<unknown>
 
 
-export function useGetDeviceId<TData = Awaited<ReturnType<typeof getDeviceId>>, TError = AxiosError<unknown>>(
-  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeviceId>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getDeviceId>>,
-          TError,
-          Awaited<ReturnType<typeof getDeviceId>>
-        > , 'initialData'
-      >, axios?: AxiosRequestConfig}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetDeviceId<TData = Awaited<ReturnType<typeof getDeviceId>>, TError = AxiosError<unknown>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeviceId>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof getDeviceId>>,
-          TError,
-          Awaited<ReturnType<typeof getDeviceId>>
-        > , 'initialData'
-      >, axios?: AxiosRequestConfig}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetDeviceId<TData = Awaited<ReturnType<typeof getDeviceId>>, TError = AxiosError<unknown>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeviceId>>, TError, TData>>, axios?: AxiosRequestConfig}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetDeviceId<TData = Awaited<ReturnType<typeof getDeviceId>>, TError = AxiosError<unknown>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDeviceId>>, TError, TData>>, axios?: AxiosRequestConfig}
- , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+export const getRequestForgotPasswordMutationKey = () => ['requestForgotPassword'] as const;
 
-  const queryOptions = getGetDeviceIdQueryOptions(options)
+export const getRequestForgotPasswordMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestForgotPassword>>, TError,RequestForgotPasswordMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof requestForgotPassword>>, TError,RequestForgotPasswordMutationVariables, TContext> => {
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+const mutationKey = getRequestForgotPasswordMutationKey();
+const {mutation: mutationOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }};
 
-  return withQueryKey(query, queryOptions.queryKey);
-}
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof requestForgotPassword>>, RequestForgotPasswordMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  requestForgotPassword(data,)
+        }
 
 
 
 
 
 
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RequestForgotPasswordMutationResult = NonNullable<Awaited<ReturnType<typeof requestForgotPassword>>>
+    export type RequestForgotPasswordMutationBody = BodyType<ForgotPasswordRequest>
+    export type RequestForgotPasswordMutationError = ErrorType<ApiErrorResponse>
+    export type RequestForgotPasswordMutationVariables = {data: BodyType<ForgotPasswordRequest>}
+
+    export const useRequestForgotPassword = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestForgotPassword>>, TError,RequestForgotPasswordMutationVariables, TContext>, }
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof requestForgotPassword>>,
+        TError,
+        RequestForgotPasswordMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRequestForgotPasswordMutationOptions(options), queryClient);
+    }
+    export const verifyForgotPassword = (
+    forgotPasswordVerifyRequest: BodyType<ForgotPasswordVerifyRequest>,
+ signal?: AbortSignal
+) => {
+
+
+      return customInstance<ApiResponseString>(
+      {url: `/api/v1/auth/forgot-password/verify`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: forgotPasswordVerifyRequest, signal
+    },
+      );
+    }
+
+
+
+
+export const getVerifyForgotPasswordMutationKey = () => ['verifyForgotPassword'] as const;
+
+export const getVerifyForgotPasswordMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyForgotPassword>>, TError,VerifyForgotPasswordMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof verifyForgotPassword>>, TError,VerifyForgotPasswordMutationVariables, TContext> => {
+
+const mutationKey = getVerifyForgotPasswordMutationKey();
+const {mutation: mutationOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof verifyForgotPassword>>, VerifyForgotPasswordMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  verifyForgotPassword(data,)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type VerifyForgotPasswordMutationResult = NonNullable<Awaited<ReturnType<typeof verifyForgotPassword>>>
+    export type VerifyForgotPasswordMutationBody = BodyType<ForgotPasswordVerifyRequest>
+    export type VerifyForgotPasswordMutationError = ErrorType<ApiErrorResponse>
+    export type VerifyForgotPasswordMutationVariables = {data: BodyType<ForgotPasswordVerifyRequest>}
+
+    export const useVerifyForgotPassword = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyForgotPassword>>, TError,VerifyForgotPasswordMutationVariables, TContext>, }
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof verifyForgotPassword>>,
+        TError,
+        VerifyForgotPasswordMutationVariables,
+        TContext
+      > => {
+      return useMutation(getVerifyForgotPasswordMutationOptions(options), queryClient);
+    }

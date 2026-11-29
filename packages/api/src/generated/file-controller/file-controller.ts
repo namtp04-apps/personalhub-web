@@ -14,18 +14,14 @@ import type {
   UseMutationResult
 } from '@tanstack/react-query';
 
-import axios from 'axios';
 import type {
-  AxiosError,
-  AxiosRequestConfig,
-  AxiosResponse
-} from 'axios';
-
-import type {
+  ApiErrorResponse,
   ApiResponseCancelUploadFileResult,
   ApiResponseCompleteUploadFileResult
 } from '../../models';
 
+import { customInstance } from '../../mutator/custom-instance';
+import type { ErrorType } from '../../mutator/custom-instance';
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
@@ -34,124 +30,41 @@ type AwaitedInput<T> = PromiseLike<T> | T;
 
 
 
-export const complete = (
-    id: string, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ApiResponseCompleteUploadFileResult>> => {
+export const completeFileUpload = (
+    id: string,
+ signal?: AbortSignal
+) => {
 
 
-    return axios.put(
-      `/api/v1/files/complete/${id}`,
-      undefined,options
-    );
-  }
-
-export const getCompleteUrl = (id: string,) => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/files/complete/${id}`,
-    baseURL: '',
-
-
-  });
-}
-
-
-
-
-export const getCompleteMutationKey = () => ['complete'] as const;
-
-export const getCompleteMutationOptions = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof complete>>, TError,CompleteMutationVariables, TContext>, axios?: AxiosRequestConfig}
-): UseMutationOptions<Awaited<ReturnType<typeof complete>>, TError,CompleteMutationVariables, TContext> => {
-
-const mutationKey = getCompleteMutationKey();
-const {mutation: mutationOptions, axios: axiosOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, axios: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof complete>>, CompleteMutationVariables> = (props) => {
-          const {id} = props ?? {};
-
-          return  complete(id,axiosOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type CompleteMutationResult = NonNullable<Awaited<ReturnType<typeof complete>>>
-
-    export type CompleteMutationError = AxiosError<unknown>
-    export type CompleteMutationVariables = {id: string}
-
-    export const useComplete = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof complete>>, TError,CompleteMutationVariables, TContext>, axios?: AxiosRequestConfig}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof complete>>,
-        TError,
-        CompleteMutationVariables,
-        TContext
-      > => {
-      return useMutation(getCompleteMutationOptions(options), queryClient);
+      return customInstance<ApiResponseCompleteUploadFileResult>(
+      {url: `/api/v1/files/complete/${id}`, method: 'PUT', signal
+    },
+      );
     }
-    export const cancel = (
-    id: string, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ApiResponseCancelUploadFileResult>> => {
-
-
-    return axios.put(
-      `/api/v1/files/cancel/${id}`,
-      undefined,options
-    );
-  }
-
-export const getCancelUrl = (id: string,) => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/files/cancel/${id}`,
-    baseURL: '',
-
-
-  });
-}
 
 
 
 
-export const getCancelMutationKey = () => ['cancel'] as const;
+export const getCompleteFileUploadMutationKey = () => ['completeFileUpload'] as const;
 
-export const getCancelMutationOptions = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof cancel>>, TError,CancelMutationVariables, TContext>, axios?: AxiosRequestConfig}
-): UseMutationOptions<Awaited<ReturnType<typeof cancel>>, TError,CancelMutationVariables, TContext> => {
+export const getCompleteFileUploadMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof completeFileUpload>>, TError,CompleteFileUploadMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof completeFileUpload>>, TError,CompleteFileUploadMutationVariables, TContext> => {
 
-const mutationKey = getCancelMutationKey();
-const {mutation: mutationOptions, axios: axiosOptions} = options ?
+const mutationKey = getCompleteFileUploadMutationKey();
+const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, axios: undefined};
+      : {mutation: { mutationKey, }};
 
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof cancel>>, CancelMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof completeFileUpload>>, CompleteFileUploadMutationVariables> = (props) => {
           const {id} = props ?? {};
 
-          return  cancel(id,axiosOptions)
+          return  completeFileUpload(id,)
         }
 
 
@@ -161,18 +74,77 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type CancelMutationResult = NonNullable<Awaited<ReturnType<typeof cancel>>>
+    export type CompleteFileUploadMutationResult = NonNullable<Awaited<ReturnType<typeof completeFileUpload>>>
 
-    export type CancelMutationError = AxiosError<unknown>
-    export type CancelMutationVariables = {id: string}
+    export type CompleteFileUploadMutationError = ErrorType<ApiErrorResponse>
+    export type CompleteFileUploadMutationVariables = {id: string}
 
-    export const useCancel = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof cancel>>, TError,CancelMutationVariables, TContext>, axios?: AxiosRequestConfig}
+    export const useCompleteFileUpload = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof completeFileUpload>>, TError,CompleteFileUploadMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof cancel>>,
+        Awaited<ReturnType<typeof completeFileUpload>>,
         TError,
-        CancelMutationVariables,
+        CompleteFileUploadMutationVariables,
         TContext
       > => {
-      return useMutation(getCancelMutationOptions(options), queryClient);
+      return useMutation(getCompleteFileUploadMutationOptions(options), queryClient);
+    }
+    export const cancelFileUpload = (
+    id: string,
+ signal?: AbortSignal
+) => {
+
+
+      return customInstance<ApiResponseCancelUploadFileResult>(
+      {url: `/api/v1/files/cancel/${id}`, method: 'PUT', signal
+    },
+      );
+    }
+
+
+
+
+export const getCancelFileUploadMutationKey = () => ['cancelFileUpload'] as const;
+
+export const getCancelFileUploadMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof cancelFileUpload>>, TError,CancelFileUploadMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof cancelFileUpload>>, TError,CancelFileUploadMutationVariables, TContext> => {
+
+const mutationKey = getCancelFileUploadMutationKey();
+const {mutation: mutationOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof cancelFileUpload>>, CancelFileUploadMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  cancelFileUpload(id,)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CancelFileUploadMutationResult = NonNullable<Awaited<ReturnType<typeof cancelFileUpload>>>
+
+    export type CancelFileUploadMutationError = ErrorType<ApiErrorResponse>
+    export type CancelFileUploadMutationVariables = {id: string}
+
+    export const useCancelFileUpload = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof cancelFileUpload>>, TError,CancelFileUploadMutationVariables, TContext>, }
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof cancelFileUpload>>,
+        TError,
+        CancelFileUploadMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCancelFileUploadMutationOptions(options), queryClient);
     }

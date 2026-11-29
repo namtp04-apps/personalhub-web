@@ -23,14 +23,8 @@ import type {
   UseQueryResult
 } from '@tanstack/react-query';
 
-import axios from 'axios';
 import type {
-  AxiosError,
-  AxiosRequestConfig,
-  AxiosResponse
-} from 'axios';
-
-import type {
+  ApiErrorResponse,
   ApiResponseCreateUploadFileResult,
   ApiResponseGetProfileUseCaseResult,
   ApiResponseString,
@@ -40,6 +34,8 @@ import type {
   UpdateProfileRequest
 } from '../../models';
 
+import { customInstance } from '../../mutator/custom-instance';
+import type { ErrorType , BodyType } from '../../mutator/custom-instance';
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
@@ -64,44 +60,34 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
 };
 
 export const changePassword = (
-    changePasswordRequest: ChangePasswordRequest, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ApiResponseString>> => {
+    changePasswordRequest: BodyType<ChangePasswordRequest>,
+ signal?: AbortSignal
+) => {
 
 
-    return axios.put(
-      `/api/v1/profile/change-password`,
-      changePasswordRequest,options
-    );
-  }
-
-export const getChangePasswordUrl = () => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/profile/change-password`,
-    baseURL: '',
-
-
-  });
-}
+      return customInstance<ApiResponseString>(
+      {url: `/api/v1/profile/change-password`, method: 'PUT',
+      headers: {'Content-Type': 'application/json', },
+      data: changePasswordRequest, signal
+    },
+      );
+    }
 
 
 
 
 export const getChangePasswordMutationKey = () => ['changePassword'] as const;
 
-export const getChangePasswordMutationOptions = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof changePassword>>, TError,ChangePasswordMutationVariables, TContext>, axios?: AxiosRequestConfig}
+export const getChangePasswordMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof changePassword>>, TError,ChangePasswordMutationVariables, TContext>, }
 ): UseMutationOptions<Awaited<ReturnType<typeof changePassword>>, TError,ChangePasswordMutationVariables, TContext> => {
 
 const mutationKey = getChangePasswordMutationKey();
-const {mutation: mutationOptions, axios: axiosOptions} = options ?
+const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, axios: undefined};
+      : {mutation: { mutationKey, }};
 
 
 
@@ -109,7 +95,7 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof changePassword>>, ChangePasswordMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  changePassword(data,axiosOptions)
+          return  changePassword(data,)
         }
 
 
@@ -120,12 +106,12 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type ChangePasswordMutationResult = NonNullable<Awaited<ReturnType<typeof changePassword>>>
-    export type ChangePasswordMutationBody = ChangePasswordRequest
-    export type ChangePasswordMutationError = AxiosError<unknown>
-    export type ChangePasswordMutationVariables = {data: ChangePasswordRequest}
+    export type ChangePasswordMutationBody = BodyType<ChangePasswordRequest>
+    export type ChangePasswordMutationError = ErrorType<ApiErrorResponse>
+    export type ChangePasswordMutationVariables = {data: BodyType<ChangePasswordRequest>}
 
-    export const useChangePassword = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof changePassword>>, TError,ChangePasswordMutationVariables, TContext>, axios?: AxiosRequestConfig}
+    export const useChangePassword = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof changePassword>>, TError,ChangePasswordMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof changePassword>>,
         TError,
@@ -134,53 +120,43 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
       > => {
       return useMutation(getChangePasswordMutationOptions(options), queryClient);
     }
-    export const upload = (
-    createUploadFileRequest: CreateUploadFileRequest, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ApiResponseCreateUploadFileResult>> => {
+    export const uploadAvatar = (
+    createUploadFileRequest: BodyType<CreateUploadFileRequest>,
+ signal?: AbortSignal
+) => {
 
 
-    return axios.post(
-      `/api/v1/profile/avatar/upload`,
-      createUploadFileRequest,options
-    );
-  }
-
-export const getUploadUrl = () => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/profile/avatar/upload`,
-    baseURL: '',
-
-
-  });
-}
+      return customInstance<ApiResponseCreateUploadFileResult>(
+      {url: `/api/v1/profile/avatar/upload`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: createUploadFileRequest, signal
+    },
+      );
+    }
 
 
 
 
-export const getUploadMutationKey = () => ['upload'] as const;
+export const getUploadAvatarMutationKey = () => ['uploadAvatar'] as const;
 
-export const getUploadMutationOptions = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof upload>>, TError,UploadMutationVariables, TContext>, axios?: AxiosRequestConfig}
-): UseMutationOptions<Awaited<ReturnType<typeof upload>>, TError,UploadMutationVariables, TContext> => {
+export const getUploadAvatarMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof uploadAvatar>>, TError,UploadAvatarMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof uploadAvatar>>, TError,UploadAvatarMutationVariables, TContext> => {
 
-const mutationKey = getUploadMutationKey();
-const {mutation: mutationOptions, axios: axiosOptions} = options ?
+const mutationKey = getUploadAvatarMutationKey();
+const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, axios: undefined};
+      : {mutation: { mutationKey, }};
 
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof upload>>, UploadMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof uploadAvatar>>, UploadAvatarMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  upload(data,axiosOptions)
+          return  uploadAvatar(data,)
         }
 
 
@@ -190,106 +166,95 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type UploadMutationResult = NonNullable<Awaited<ReturnType<typeof upload>>>
-    export type UploadMutationBody = CreateUploadFileRequest
-    export type UploadMutationError = AxiosError<unknown>
-    export type UploadMutationVariables = {data: CreateUploadFileRequest}
+    export type UploadAvatarMutationResult = NonNullable<Awaited<ReturnType<typeof uploadAvatar>>>
+    export type UploadAvatarMutationBody = BodyType<CreateUploadFileRequest>
+    export type UploadAvatarMutationError = ErrorType<ApiErrorResponse>
+    export type UploadAvatarMutationVariables = {data: BodyType<CreateUploadFileRequest>}
 
-    export const useUpload = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof upload>>, TError,UploadMutationVariables, TContext>, axios?: AxiosRequestConfig}
+    export const useUploadAvatar = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof uploadAvatar>>, TError,UploadAvatarMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof upload>>,
+        Awaited<ReturnType<typeof uploadAvatar>>,
         TError,
-        UploadMutationVariables,
+        UploadAvatarMutationVariables,
         TContext
       > => {
-      return useMutation(getUploadMutationOptions(options), queryClient);
+      return useMutation(getUploadAvatarMutationOptions(options), queryClient);
     }
-    export const get = (
-     options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ApiResponseGetProfileUseCaseResult>> => {
+    export const getProfile = (
+
+ signal?: AbortSignal
+) => {
 
 
-    return axios.get(
-      `/api/v1/profile`,options
-    );
-  }
-
-export const getGetUrl = () => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/profile`,
-    baseURL: '',
-
-
-  });
-}
+      return customInstance<ApiResponseGetProfileUseCaseResult>(
+      {url: `/api/v1/profile`, method: 'GET', signal
+    },
+      );
+    }
 
 
 
 
-export const getGetQueryKey = () => {
+export const getGetProfileQueryKey = () => {
     return [
     `/api/v1/profile`
     ] as const;
     }
 
 
-export const getGetQueryOptions = <TData = Awaited<ReturnType<typeof get>>, TError = AxiosError<unknown>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof get>>, TError, TData>>, axios?: AxiosRequestConfig}
+export const getGetProfileQueryOptions = <TData = Awaited<ReturnType<typeof getProfile>>, TError = ErrorType<ApiErrorResponse>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProfile>>, TError, TData>>, }
 ) => {
 
-const {query: queryOptions, axios: axiosOptions} = options ?? {};
+const {query: queryOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetQueryKey();
-
-
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof get>>> = ({ signal }) => get({ signal, ...axiosOptions });
+  const queryKey =  queryOptions?.queryKey ?? getGetProfileQueryKey();
 
 
 
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getProfile>>> = ({ signal }) => getProfile(signal);
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof get>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getProfile>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
 }
 
-export type GetQueryResult = NonNullable<Awaited<ReturnType<typeof get>>>
-export type GetQueryError = AxiosError<unknown>
+export type GetProfileQueryResult = NonNullable<Awaited<ReturnType<typeof getProfile>>>
+export type GetProfileQueryError = ErrorType<ApiErrorResponse>
 
 
-export function useGet<TData = Awaited<ReturnType<typeof get>>, TError = AxiosError<unknown>>(
-  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof get>>, TError, TData>> & Pick<
+export function useGetProfile<TData = Awaited<ReturnType<typeof getProfile>>, TError = ErrorType<ApiErrorResponse>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProfile>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof get>>,
+          Awaited<ReturnType<typeof getProfile>>,
           TError,
-          Awaited<ReturnType<typeof get>>
+          Awaited<ReturnType<typeof getProfile>>
         > , 'initialData'
-      >, axios?: AxiosRequestConfig}
+      >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGet<TData = Awaited<ReturnType<typeof get>>, TError = AxiosError<unknown>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof get>>, TError, TData>> & Pick<
+export function useGetProfile<TData = Awaited<ReturnType<typeof getProfile>>, TError = ErrorType<ApiErrorResponse>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProfile>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof get>>,
+          Awaited<ReturnType<typeof getProfile>>,
           TError,
-          Awaited<ReturnType<typeof get>>
+          Awaited<ReturnType<typeof getProfile>>
         > , 'initialData'
-      >, axios?: AxiosRequestConfig}
+      >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGet<TData = Awaited<ReturnType<typeof get>>, TError = AxiosError<unknown>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof get>>, TError, TData>>, axios?: AxiosRequestConfig}
+export function useGetProfile<TData = Awaited<ReturnType<typeof getProfile>>, TError = ErrorType<ApiErrorResponse>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProfile>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGet<TData = Awaited<ReturnType<typeof get>>, TError = AxiosError<unknown>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof get>>, TError, TData>>, axios?: AxiosRequestConfig}
+export function useGetProfile<TData = Awaited<ReturnType<typeof getProfile>>, TError = ErrorType<ApiErrorResponse>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProfile>>, TError, TData>>, }
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGetQueryOptions(options)
+  const queryOptions = getGetProfileQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -301,53 +266,43 @@ export function useGet<TData = Awaited<ReturnType<typeof get>>, TError = AxiosEr
 
 
 
-export const update = (
-    updateProfileRequest: UpdateProfileRequest, options?: AxiosRequestConfig
- ): Promise<AxiosResponse<ApiResponseUpdateProfileResult>> => {
+export const updateProfile = (
+    updateProfileRequest: BodyType<UpdateProfileRequest>,
+ signal?: AbortSignal
+) => {
 
 
-    return axios.patch(
-      `/api/v1/profile`,
-      updateProfileRequest,options
-    );
-  }
-
-export const getUpdateUrl = () => {
-
-  return axios.create({
-    baseURL: '',
-    params: null,
-  }).getUri({
-    url: `/api/v1/profile`,
-    baseURL: '',
-
-
-  });
-}
+      return customInstance<ApiResponseUpdateProfileResult>(
+      {url: `/api/v1/profile`, method: 'PATCH',
+      headers: {'Content-Type': 'application/json', },
+      data: updateProfileRequest, signal
+    },
+      );
+    }
 
 
 
 
-export const getUpdateMutationKey = () => ['update'] as const;
+export const getUpdateProfileMutationKey = () => ['updateProfile'] as const;
 
-export const getUpdateMutationOptions = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof update>>, TError,UpdateMutationVariables, TContext>, axios?: AxiosRequestConfig}
-): UseMutationOptions<Awaited<ReturnType<typeof update>>, TError,UpdateMutationVariables, TContext> => {
+export const getUpdateProfileMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateProfile>>, TError,UpdateProfileMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof updateProfile>>, TError,UpdateProfileMutationVariables, TContext> => {
 
-const mutationKey = getUpdateMutationKey();
-const {mutation: mutationOptions, axios: axiosOptions} = options ?
+const mutationKey = getUpdateProfileMutationKey();
+const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, axios: undefined};
+      : {mutation: { mutationKey, }};
 
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof update>>, UpdateMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateProfile>>, UpdateProfileMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  update(data,axiosOptions)
+          return  updateProfile(data,)
         }
 
 
@@ -357,18 +312,18 @@ const {mutation: mutationOptions, axios: axiosOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type UpdateMutationResult = NonNullable<Awaited<ReturnType<typeof update>>>
-    export type UpdateMutationBody = UpdateProfileRequest
-    export type UpdateMutationError = AxiosError<unknown>
-    export type UpdateMutationVariables = {data: UpdateProfileRequest}
+    export type UpdateProfileMutationResult = NonNullable<Awaited<ReturnType<typeof updateProfile>>>
+    export type UpdateProfileMutationBody = BodyType<UpdateProfileRequest>
+    export type UpdateProfileMutationError = ErrorType<ApiErrorResponse>
+    export type UpdateProfileMutationVariables = {data: BodyType<UpdateProfileRequest>}
 
-    export const useUpdate = <TError = AxiosError<unknown>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof update>>, TError,UpdateMutationVariables, TContext>, axios?: AxiosRequestConfig}
+    export const useUpdateProfile = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateProfile>>, TError,UpdateProfileMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof update>>,
+        Awaited<ReturnType<typeof updateProfile>>,
         TError,
-        UpdateMutationVariables,
+        UpdateProfileMutationVariables,
         TContext
       > => {
-      return useMutation(getUpdateMutationOptions(options), queryClient);
+      return useMutation(getUpdateProfileMutationOptions(options), queryClient);
     }

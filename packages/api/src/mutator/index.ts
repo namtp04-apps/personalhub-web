@@ -1,0 +1,1 @@
+export {AXIOS_INSTANCE, type BodyType,  type ErrorType, customInstance, setApiBaseUrl} from './custom-instance'

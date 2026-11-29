@@ -3,7 +3,6 @@
   "extends": "@repo/typescript-config/react-library.json",
   "compilerOptions": {
     "paths": {
-      "#/*": ["./src/*"],
       "@/*": ["./src/*"],
 
       "@repo/api": ["../../packages/api/src"],
