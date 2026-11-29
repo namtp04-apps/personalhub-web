@@ -32,5 +32,5 @@ export const AccountVerificationPage = () => {
     handleVerifyAccount();
   }, [search.token]);
 
-  return <div>AccountVerificationPage - Token: {search.token}</div>;
+  return <div>AccountVerificationPage</div>;
 };
