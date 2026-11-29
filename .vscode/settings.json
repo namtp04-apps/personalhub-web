@@ -1,0 +1,15 @@
+{
+    "workbench.secondarySideBar.defaultVisibility": "hidden",
+    "gitlens.graph.details.location": "auto",
+    "workbench.iconTheme": "material-icon-theme",
+    "editor.formatOnSave": true,
+    "editor.wordWrapColumn": 160,
+    "chat.agentsControl.enabled": "hidden",
+    "github.copilot.chat.organizationCustomAgents.enabled": false,
+    "prettier.semi": true,
+    "editor.codeActionsOnSave": {
+        "source.removeUnusedImports": "always",
+        "source.fixAll.ts": "always",
+        
+    }
+}
