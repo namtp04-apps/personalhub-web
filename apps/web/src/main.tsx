@@ -2,6 +2,7 @@ import ReactDOM from "react-dom/client";
 import { RouterProvider } from "@tanstack/react-router";
 import { getRouter } from "./router";
 import { setApiBaseUrl } from "@repo/api";
+import { AppProviders } from "./providers";
 
 const router = getRouter();
 
@@ -11,5 +12,9 @@ setApiBaseUrl(import.meta.env.VITE_BASE_URL);
 
 if (!rootElement.innerHTML) {
   const root = ReactDOM.createRoot(rootElement);
-  root.render(<RouterProvider router={router} />);
+  root.render(
+    <AppProviders>
+      <RouterProvider router={router} />
+    </AppProviders>,
+  );
 }
