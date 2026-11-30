@@ -1,6 +1,5 @@
-
 @import "tailwindcss";
-@import "@heroui/styles";
+@import "@heroui/styles"; 
 
 * {
   box-sizing: border-box;
@@ -14,5 +13,9 @@ body,
 
 body {
   margin: 0;
+  padding: 0;
 }
 
+:root{
+  --radius: 0.125rem
+}

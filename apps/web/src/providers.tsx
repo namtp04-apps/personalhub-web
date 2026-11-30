@@ -3,7 +3,6 @@ import React from "react";
 import { queryClient } from "./configs";
 import { Toast } from "@heroui/react";
 
-import "./styles.css";
 import { Analytics } from "@vercel/analytics/react";
 
 interface Props {

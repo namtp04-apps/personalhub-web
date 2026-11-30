@@ -11,7 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthAccountVerificationsRouteImport } from './routes/_auth/account-verifications'
+import { Route as AuthLoginRouteImport } from './routes/_auth/login'
 import { Route as AuthPasswordResetRouteImport } from './routes/_auth/password-reset'
+import { Route as AuthRegisterRouteImport } from './routes/_auth/register'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -24,41 +26,66 @@ const AuthAccountVerificationsRoute =
     path: '/account-verifications',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AuthLoginRoute = AuthLoginRouteImport.update({
+  id: '/_auth/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthPasswordResetRoute = AuthPasswordResetRouteImport.update({
   id: '/_auth/password-reset',
   path: '/password-reset',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRegisterRoute = AuthRegisterRouteImport.update({
+  id: '/_auth/register',
+  path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/account-verifications': typeof AuthAccountVerificationsRoute
+  '/login': typeof AuthLoginRoute
   '/password-reset': typeof AuthPasswordResetRoute
+  '/register': typeof AuthRegisterRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/account-verifications': typeof AuthAccountVerificationsRoute
+  '/login': typeof AuthLoginRoute
   '/password-reset': typeof AuthPasswordResetRoute
+  '/register': typeof AuthRegisterRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_auth/account-verifications': typeof AuthAccountVerificationsRoute
+  '/_auth/login': typeof AuthLoginRoute
   '/_auth/password-reset': typeof AuthPasswordResetRoute
+  '/_auth/register': typeof AuthRegisterRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/account-verifications' | '/password-reset'
+  fullPaths:
+    '/' | '/account-verifications' | '/login' | '/password-reset' | '/register'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/account-verifications' | '/password-reset'
+  to:
+    '/' | '/account-verifications' | '/login' | '/password-reset' | '/register'
   id:
-    '__root__' | '/' | '/_auth/account-verifications' | '/_auth/password-reset'
+    | '__root__'
+    | '/'
+    | '/_auth/account-verifications'
+    | '/_auth/login'
+    | '/_auth/password-reset'
+    | '/_auth/register'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthAccountVerificationsRoute: typeof AuthAccountVerificationsRoute
+  AuthLoginRoute: typeof AuthLoginRoute
   AuthPasswordResetRoute: typeof AuthPasswordResetRoute
+  AuthRegisterRoute: typeof AuthRegisterRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -77,11 +104,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthAccountVerificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_auth/login': {
+      id: '/_auth/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof AuthLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_auth/password-reset': {
       id: '/_auth/password-reset'
       path: '/password-reset'
       fullPath: '/password-reset'
       preLoaderRoute: typeof AuthPasswordResetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_auth/register': {
+      id: '/_auth/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof AuthRegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -90,7 +131,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthAccountVerificationsRoute: AuthAccountVerificationsRoute,
+  AuthLoginRoute: AuthLoginRoute,
   AuthPasswordResetRoute: AuthPasswordResetRoute,
+  AuthRegisterRoute: AuthRegisterRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

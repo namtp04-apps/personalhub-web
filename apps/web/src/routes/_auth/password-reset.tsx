@@ -1,9 +1,10 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { PasswordResetPage } from "@/features/auth";
+import { createFileRoute } from "@tanstack/react-router";
 
-export const Route = createFileRoute('/_auth/password-reset')({
+export const Route = createFileRoute("/_auth/password-reset")({
   component: RouteComponent,
-})
+});
 
 function RouteComponent() {
-  return <div>Hello "/_auth/password-reset"!</div>
+  return <PasswordResetPage />;
 }

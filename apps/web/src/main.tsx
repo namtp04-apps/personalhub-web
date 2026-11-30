@@ -4,7 +4,9 @@ import { getRouter } from "./router";
 import { setApiBaseUrl } from "@repo/api";
 import { AppProviders } from "./providers";
 
-const router = getRouter();
+import "./styles.css";
+
+export const routerTree = getRouter();
 
 const rootElement = document.getElementById("app")!;
 
@@ -14,7 +16,7 @@ if (!rootElement.innerHTML) {
   const root = ReactDOM.createRoot(rootElement);
   root.render(
     <AppProviders>
-      <RouterProvider router={router} />
+      <RouterProvider router={routerTree} />
     </AppProviders>,
   );
 }

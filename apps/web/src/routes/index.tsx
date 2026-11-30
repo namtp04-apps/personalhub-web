@@ -1,12 +1,18 @@
+import { AppLink } from "@/components";
 import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/")({ component: Home });
 
 function Home() {
   return (
     <div className="p-8">
-      <h1 className="text-4xl font-bold">Welcome to TanStack Start</h1>
-      <p className="mt-4 text-lg">
-        Edit <code>src/routes/index.tsx</code> to get started.
+      <h1 className="text-4xl font-bold">Welcome to Personal Hub</h1>
+      <p className="mt-4 space-x-4.5 text-lg">
+        <AppLink href="/login" className="button button--ghost">
+          Login
+        </AppLink>
+        <AppLink href="/register" className="button button--primary">
+          Register
+        </AppLink>
       </p>
     </div>
   );
