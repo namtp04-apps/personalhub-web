@@ -9,7 +9,7 @@ import type { SearchExpenseCategoriesSortBy } from './searchExpenseCategoriesSor
 
 export type SearchExpenseCategoriesParams = {
   keyword?: string;
-  parentName?: string;
+  parentId?: string;
   createdAtFrom?: string;
   createdAtTo?: string;
   updatedAtFrom?: string;

@@ -9,7 +9,7 @@ import type { SearchArchivedExpensesSortBy } from './searchArchivedExpensesSortB
 
 export type SearchArchivedExpensesParams = {
   keyword?: string;
-  categoryName?: string;
+  categoryId?: string;
   deletedAtFrom?: string;
   deletedAtTo?: string;
   sortBy?: SearchArchivedExpensesSortBy;
