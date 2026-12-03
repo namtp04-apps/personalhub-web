@@ -1,6 +1,6 @@
 import { Route } from "@/routes/_auth/account-verifications";
-import { toast } from "@heroui/react";
 import { useVerifyRegistration } from "@repo/api";
+import { toast } from "@repo/ui";
 import { useEffect } from "react";
 export const AccountVerificationPage = () => {
   const search = Route.useSearch();
@@ -28,6 +28,7 @@ export const AccountVerificationPage = () => {
     });
   };
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
   useEffect(() => {
     handleVerifyAccount();
   }, [search.token]);
