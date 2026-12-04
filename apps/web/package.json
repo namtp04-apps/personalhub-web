@@ -12,6 +12,7 @@
     "format": "biome check --write"
   },
   "dependencies": {
+    "@repo/api": "workspace:*",
     "@repo/ui": "workspace:*",
     "@tailwindcss/vite": "^4.1.18",
     "@tanstack/react-devtools": "0.10.15",
@@ -20,21 +21,20 @@
     "@tanstack/react-router-devtools": "1.167.4",
     "@vercel/analytics": "^2.0.1",
     "axios": "^1.21.1",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
+    "react": "catalog:",
+    "react-dom": "catalog:",
     "tailwindcss": "^4.1.18"
   },
   "devDependencies": {
-    "@repo/api": "workspace:",
-    "@repo/typescript-config": "workspace:",
+    "@repo/typescript-config": "workspace:*",
     "@tanstack/devtools-vite": "0.8.7",
     "@tanstack/router-cli": "^1.132.0",
     "@tanstack/router-plugin": "1.170.0",
     "@types/node": "^22.10.2",
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "^6.0.1",
-    "typescript": "^6.0.2",
+    "typescript": "catalog:",
     "vite": "^8.0.0",
     "zod": "^4.6.7"
   },

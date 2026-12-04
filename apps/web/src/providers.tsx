@@ -4,7 +4,6 @@ import { queryClient } from "./configs";
 
 import { Analytics } from "@vercel/analytics/react";
 import { Toast } from "@repo/ui";
-
 interface Props {
   children: ReactNode;
 }

@@ -4,8 +4,6 @@
   "compilerOptions": {
     "paths": {
       "@/*": ["./src/*"],
-
-      "@repo/api": ["../../packages/api/src"],
     },
     "types": ["vite/client"],
   }
