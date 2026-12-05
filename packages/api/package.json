@@ -1,13 +1,19 @@
 {
   "name": "@repo/api",
   "version": "0.0.0",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "type": "module",
   "exports": {
     ".": {
-      "import": "./src/index.ts",
-      "types": "./src/index.ts"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
     }
   },
+  "files": ["dist"],
   "scripts": {
+    "dev": "tsup --watch --no-clean",
+    "build": "tsup",
     "generate": "orval --config ./orval.config.ts"
   },
   "peerDependencies": {
@@ -15,7 +21,9 @@
     "axios": "^1.20.0"
   },
   "devDependencies": {
-    "@repo/typescript-config": "workspace:",
-    "orval": "^8.49.0"
+    "@repo/typescript-config": "workspace:*",
+    "orval": "^8.49.0",
+    "tsup": "catalog:",
+    "typescript": "catalog:"
   }
 }

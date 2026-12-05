@@ -1,12 +1,11 @@
 import { QueryClientProvider } from "@tanstack/react-query";
-import React from "react";
+import type { ReactNode } from "react";
 import { queryClient } from "./configs";
-import { Toast } from "@heroui/react";
 
 import { Analytics } from "@vercel/analytics/react";
-
+import { Toast } from "@repo/ui";
 interface Props {
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
 export const AppProviders = ({ children }: Props) => {

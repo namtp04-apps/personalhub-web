@@ -22,7 +22,8 @@
       "dependsOn": ["@repo/api#generate"]
     },
     "generate": {
-      "cache": false
+      "cache": false,
+      "persistent": true
     }
   }
 }
