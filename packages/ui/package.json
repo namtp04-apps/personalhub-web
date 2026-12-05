@@ -1,32 +1,43 @@
 {
-	"name": "@repo/ui",
-	"version": "0.0.0",
-	"private": true,
-	"exports": {
-		"./styles.css": "./styles.css",
-		".": {
-			"import": "./src/index.ts",
-			"types": "./src/index.ts"
-		}
-	},
-	"scripts": {
-		"lint": "biome lint .",
-		"format": "biome check --write ."
-	},
-	"devDependencies": {
-		"@repo/api": "workspace:*",
-		"@repo/typescript-config": "workspace:*",
-		"@types/react": "19.2.18",
-		"@types/react-dom": "19.2.5",
-		"typescript": "7.0.2"
-	},
-	"dependencies": {
-		"@heroui/react": "^3.2.8",
-		"@heroui/styles": "^3.2.8",
-		"react": "19.2.8",
-		"react-dom": "19.2.8"
-	},
-	"peerDependencies": {
-		"tailwindcss": "^4.1.1"
-	}
+  "name": "@repo/ui",
+  "version": "0.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "lint": "biome lint .",
+    "format": "biome check --write .",
+    "dev": "tsup --watch --no-clean",
+    "build:js": "tsup",
+    "build:css": "pnpm exec tailwindcss -i ./styles.css -o ./dist/styles.css --minify",
+    "build": "pnpm build:js && pnpm build:css"
+  },
+  "devDependencies": {
+    "@repo/api": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "tsup": "catalog:",
+    "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "dependencies": {
+    "@heroui/react": "^3.2.8",
+    "@heroui/styles": "^3.2.8",
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "catalog:"
+  }
 }

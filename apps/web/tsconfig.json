@@ -1,12 +1,12 @@
 {
-  "include": ["**/*.ts", "**/*.tsx", "vite.config.js"],
+  "include": ["src", "**/*.ts", "**/*.tsx", "vite.config.ts"],
   "extends": "@repo/typescript-config/react-library.json",
   "compilerOptions": {
+    "outDir": "dist",
     "paths": {
       "@/*": ["./src/*"],
-
-      "@repo/api": ["../../packages/api/src"],
     },
+    "rootDir": ".",
     "types": ["vite/client"],
   }
 }

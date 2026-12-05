@@ -1,10 +1,10 @@
 import ReactDOM from "react-dom/client";
 import { RouterProvider } from "@tanstack/react-router";
 import { getRouter } from "./router";
-import { setApiBaseUrl } from "@repo/api";
 import { AppProviders } from "./providers";
 
 import "./styles.css";
+import { setApiBaseUrl } from "@repo/api";
 
 export const routerTree = getRouter();
 
