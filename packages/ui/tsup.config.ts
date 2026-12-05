@@ -12,4 +12,5 @@ export default defineConfig({
   watch: false,
   minify: false,
   target: 'es2022',
+  external: ['react', 'react-dom'],
 });

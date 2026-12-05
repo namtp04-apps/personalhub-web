@@ -26,7 +26,8 @@ import type {
   LoginRequest,
   RegisterRequest,
   ResendVerifyRegistrationRequest,
-  VerifyRegistrationRequest
+  VerifyAccountByOtpRequest,
+  VerifyAccountByTokenRequest
 } from '../../models';
 
 import { customInstance } from '../../mutator/custom-instance';
@@ -95,128 +96,6 @@ const {mutation: mutationOptions} = options ?
         TContext
       > => {
       return useMutation(getResetForgotPasswordMutationOptions(options), queryClient);
-    }
-    export const verifyRegistration = (
-    verifyRegistrationRequest: BodyType<VerifyRegistrationRequest>,
- signal?: AbortSignal
-) => {
-
-
-      return customInstance<ApiResponseVerifyRegistrationResponse>(
-      {url: `/api/v1/auth/verify-registration`, method: 'POST',
-      headers: {'Content-Type': 'application/json', },
-      data: verifyRegistrationRequest, signal
-    },
-      );
-    }
-
-
-
-
-export const getVerifyRegistrationMutationKey = () => ['verifyRegistration'] as const;
-
-export const getVerifyRegistrationMutationOptions = <TError = ErrorType<ApiErrorResponse>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyRegistration>>, TError,VerifyRegistrationMutationVariables, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof verifyRegistration>>, TError,VerifyRegistrationMutationVariables, TContext> => {
-
-const mutationKey = getVerifyRegistrationMutationKey();
-const {mutation: mutationOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof verifyRegistration>>, VerifyRegistrationMutationVariables> = (props) => {
-          const {data} = props ?? {};
-
-          return  verifyRegistration(data,)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type VerifyRegistrationMutationResult = NonNullable<Awaited<ReturnType<typeof verifyRegistration>>>
-    export type VerifyRegistrationMutationBody = BodyType<VerifyRegistrationRequest>
-    export type VerifyRegistrationMutationError = ErrorType<ApiErrorResponse>
-    export type VerifyRegistrationMutationVariables = {data: BodyType<VerifyRegistrationRequest>}
-
-    export const useVerifyRegistration = <TError = ErrorType<ApiErrorResponse>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyRegistration>>, TError,VerifyRegistrationMutationVariables, TContext>, }
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof verifyRegistration>>,
-        TError,
-        VerifyRegistrationMutationVariables,
-        TContext
-      > => {
-      return useMutation(getVerifyRegistrationMutationOptions(options), queryClient);
-    }
-    export const resendVerifyRegistration = (
-    resendVerifyRegistrationRequest: BodyType<ResendVerifyRegistrationRequest>,
- signal?: AbortSignal
-) => {
-
-
-      return customInstance<ApiResponseString>(
-      {url: `/api/v1/auth/verify-registration/resend`, method: 'POST',
-      headers: {'Content-Type': 'application/json', },
-      data: resendVerifyRegistrationRequest, signal
-    },
-      );
-    }
-
-
-
-
-export const getResendVerifyRegistrationMutationKey = () => ['resendVerifyRegistration'] as const;
-
-export const getResendVerifyRegistrationMutationOptions = <TError = ErrorType<ApiErrorResponse>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resendVerifyRegistration>>, TError,ResendVerifyRegistrationMutationVariables, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof resendVerifyRegistration>>, TError,ResendVerifyRegistrationMutationVariables, TContext> => {
-
-const mutationKey = getResendVerifyRegistrationMutationKey();
-const {mutation: mutationOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof resendVerifyRegistration>>, ResendVerifyRegistrationMutationVariables> = (props) => {
-          const {data} = props ?? {};
-
-          return  resendVerifyRegistration(data,)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type ResendVerifyRegistrationMutationResult = NonNullable<Awaited<ReturnType<typeof resendVerifyRegistration>>>
-    export type ResendVerifyRegistrationMutationBody = BodyType<ResendVerifyRegistrationRequest>
-    export type ResendVerifyRegistrationMutationError = ErrorType<ApiErrorResponse>
-    export type ResendVerifyRegistrationMutationVariables = {data: BodyType<ResendVerifyRegistrationRequest>}
-
-    export const useResendVerifyRegistration = <TError = ErrorType<ApiErrorResponse>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resendVerifyRegistration>>, TError,ResendVerifyRegistrationMutationVariables, TContext>, }
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof resendVerifyRegistration>>,
-        TError,
-        ResendVerifyRegistrationMutationVariables,
-        TContext
-      > => {
-      return useMutation(getResendVerifyRegistrationMutationOptions(options), queryClient);
     }
     export const register = (
     registerRequest: BodyType<RegisterRequest>,
@@ -579,4 +458,187 @@ const {mutation: mutationOptions} = options ?
         TContext
       > => {
       return useMutation(getVerifyForgotPasswordMutationOptions(options), queryClient);
+    }
+    export const resendAccountVerification = (
+    resendVerifyRegistrationRequest: BodyType<ResendVerifyRegistrationRequest>,
+ signal?: AbortSignal
+) => {
+
+
+      return customInstance<ApiResponseString>(
+      {url: `/api/v1/auth/account-verifications/resend`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: resendVerifyRegistrationRequest, signal
+    },
+      );
+    }
+
+
+
+
+export const getResendAccountVerificationMutationKey = () => ['resendAccountVerification'] as const;
+
+export const getResendAccountVerificationMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resendAccountVerification>>, TError,ResendAccountVerificationMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof resendAccountVerification>>, TError,ResendAccountVerificationMutationVariables, TContext> => {
+
+const mutationKey = getResendAccountVerificationMutationKey();
+const {mutation: mutationOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof resendAccountVerification>>, ResendAccountVerificationMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  resendAccountVerification(data,)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ResendAccountVerificationMutationResult = NonNullable<Awaited<ReturnType<typeof resendAccountVerification>>>
+    export type ResendAccountVerificationMutationBody = BodyType<ResendVerifyRegistrationRequest>
+    export type ResendAccountVerificationMutationError = ErrorType<ApiErrorResponse>
+    export type ResendAccountVerificationMutationVariables = {data: BodyType<ResendVerifyRegistrationRequest>}
+
+    export const useResendAccountVerification = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resendAccountVerification>>, TError,ResendAccountVerificationMutationVariables, TContext>, }
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof resendAccountVerification>>,
+        TError,
+        ResendAccountVerificationMutationVariables,
+        TContext
+      > => {
+      return useMutation(getResendAccountVerificationMutationOptions(options), queryClient);
+    }
+    export const verifyAccountByOtp = (
+    verifyAccountByOtpRequest: BodyType<VerifyAccountByOtpRequest>,
+ signal?: AbortSignal
+) => {
+
+
+      return customInstance<ApiResponseVerifyRegistrationResponse>(
+      {url: `/api/v1/auth/account-verifications/otp`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: verifyAccountByOtpRequest, signal
+    },
+      );
+    }
+
+
+
+
+export const getVerifyAccountByOtpMutationKey = () => ['verifyAccountByOtp'] as const;
+
+export const getVerifyAccountByOtpMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyAccountByOtp>>, TError,VerifyAccountByOtpMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof verifyAccountByOtp>>, TError,VerifyAccountByOtpMutationVariables, TContext> => {
+
+const mutationKey = getVerifyAccountByOtpMutationKey();
+const {mutation: mutationOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof verifyAccountByOtp>>, VerifyAccountByOtpMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  verifyAccountByOtp(data,)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type VerifyAccountByOtpMutationResult = NonNullable<Awaited<ReturnType<typeof verifyAccountByOtp>>>
+    export type VerifyAccountByOtpMutationBody = BodyType<VerifyAccountByOtpRequest>
+    export type VerifyAccountByOtpMutationError = ErrorType<ApiErrorResponse>
+    export type VerifyAccountByOtpMutationVariables = {data: BodyType<VerifyAccountByOtpRequest>}
+
+    export const useVerifyAccountByOtp = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyAccountByOtp>>, TError,VerifyAccountByOtpMutationVariables, TContext>, }
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof verifyAccountByOtp>>,
+        TError,
+        VerifyAccountByOtpMutationVariables,
+        TContext
+      > => {
+      return useMutation(getVerifyAccountByOtpMutationOptions(options), queryClient);
+    }
+    export const verifyAccountByToken = (
+    verifyAccountByTokenRequest: BodyType<VerifyAccountByTokenRequest>,
+ signal?: AbortSignal
+) => {
+
+
+      return customInstance<ApiResponseVerifyRegistrationResponse>(
+      {url: `/api/v1/auth/account-verifications/link`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: verifyAccountByTokenRequest, signal
+    },
+      );
+    }
+
+
+
+
+export const getVerifyAccountByTokenMutationKey = () => ['verifyAccountByToken'] as const;
+
+export const getVerifyAccountByTokenMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyAccountByToken>>, TError,VerifyAccountByTokenMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof verifyAccountByToken>>, TError,VerifyAccountByTokenMutationVariables, TContext> => {
+
+const mutationKey = getVerifyAccountByTokenMutationKey();
+const {mutation: mutationOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof verifyAccountByToken>>, VerifyAccountByTokenMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  verifyAccountByToken(data,)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type VerifyAccountByTokenMutationResult = NonNullable<Awaited<ReturnType<typeof verifyAccountByToken>>>
+    export type VerifyAccountByTokenMutationBody = BodyType<VerifyAccountByTokenRequest>
+    export type VerifyAccountByTokenMutationError = ErrorType<ApiErrorResponse>
+    export type VerifyAccountByTokenMutationVariables = {data: BodyType<VerifyAccountByTokenRequest>}
+
+    export const useVerifyAccountByToken = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyAccountByToken>>, TError,VerifyAccountByTokenMutationVariables, TContext>, }
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof verifyAccountByToken>>,
+        TError,
+        VerifyAccountByTokenMutationVariables,
+        TContext
+      > => {
+      return useMutation(getVerifyAccountByTokenMutationOptions(options), queryClient);
     }

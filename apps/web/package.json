@@ -12,7 +12,9 @@
     "format": "biome check --write"
   },
   "dependencies": {
+    "@hookform/resolvers": "^7.0.10",
     "@repo/api": "workspace:*",
+    "@repo/form": "workspace:*",
     "@repo/ui": "workspace:*",
     "@tailwindcss/vite": "^4.1.18",
     "@tanstack/react-devtools": "0.10.15",
@@ -23,6 +25,7 @@
     "axios": "^1.21.1",
     "react": "catalog:",
     "react-dom": "catalog:",
+    "react-hook-form": "^7.92.0",
     "tailwindcss": "^4.1.18"
   },
   "devDependencies": {

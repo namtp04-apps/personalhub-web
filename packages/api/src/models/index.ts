@@ -169,6 +169,8 @@ export * from './updateProfileRequest.js';
 export * from './updateProfileRequest';
 export * from './updateProfileResult.js';
 export * from './updateProfileResult';
+export * from './verifyAccountByOtpRequest';
+export * from './verifyAccountByTokenRequest';
 export * from './verifyRegistrationRequest.js';
 export * from './verifyRegistrationRequest';
 export * from './verifyRegistrationResponse.js';
