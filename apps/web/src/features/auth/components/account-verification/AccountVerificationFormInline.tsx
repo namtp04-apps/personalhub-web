@@ -1,12 +1,10 @@
-interface Props {
-  onSubmit: (data: AccountVerificationSchemaValues) => Promise<void>;
-}
-
-import { FormProvider } from 'react-hook-form';
+import { FormProvider } from '@repo/form';
 import { accountVerificationDefaultValues, type AccountVerificationSchemaValues } from '../../schemas';
 import { RhfOtpField } from '@/components/form';
 import { useAccountVerificationForm } from '../../hooks';
-
+interface Props {
+  onSubmit: (data: AccountVerificationSchemaValues) => Promise<void>;
+}
 export const AccountVerificationFormInline = (props: Props) => {
   const { onSubmit } = props;
 
