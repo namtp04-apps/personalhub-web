@@ -1,4 +1,4 @@
-import { PasswordResetPage } from '@/features/auth';
+import { ConfirmPasswordResetPage } from '@/features/auth';
 import { createFileRoute } from '@tanstack/react-router';
 
 export const Route = createFileRoute('/_auth/password-reset/confirm/$token')({
@@ -6,5 +6,5 @@ export const Route = createFileRoute('/_auth/password-reset/confirm/$token')({
 });
 
 function RouteComponent() {
-  return <PasswordResetPage />;
+  return <ConfirmPasswordResetPage />;
 }

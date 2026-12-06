@@ -31,11 +31,13 @@ export const RegisterPage = () => {
   };
 
   return (
-    <div className="max-w-sm mx-auto h-full grid place-items-center items-center">
-      <Surface className="grid gap-2 min-w-sm">
-        <Fieldset>
-          <Fieldset.Legend>Create your free account</Fieldset.Legend>
-          <Description>Explore All Feature from Personal Hub to manage expense and more.</Description>
+    <div className="max-w-md mx-auto h-full grid place-items-center items-center">
+      <Surface className="grid gap-2 min-w-md">
+        <Fieldset className="mb-2">
+          <Fieldset.Legend className="mb-2 form-heading__title">Create your free account</Fieldset.Legend>
+          <Description className="form-heading__description">
+            Explore All Feature from Personal Hub to manage expense and more.
+          </Description>
           <RegisterFormInline onSubmit={handleSubmit} />
           <Fieldset.Actions>
             <Button fullWidth form="register-form" type="submit">
@@ -44,7 +46,7 @@ export const RegisterPage = () => {
           </Fieldset.Actions>
         </Fieldset>
         <div className="flex items-center gap-2 justify-center">
-          <Description>Already have an account?</Description>
+          <Description className="text-sm">Already have an account?</Description>
           <AppLink href="/login" className="link text-sm">
             Login
           </AppLink>

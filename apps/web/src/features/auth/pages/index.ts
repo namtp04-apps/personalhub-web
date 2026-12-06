@@ -1,5 +1,4 @@
-export * from './ConfirmAccountVerificationPage';
+export * from './verification';
 export * from './LoginPage';
-export * from './PasswordResetPage';
+export * from './password-reset';
 export * from './RegisterPage';
-export * from './AccountVerificationPage';

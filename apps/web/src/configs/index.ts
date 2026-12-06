@@ -1,1 +1,1 @@
-export {queryClient} from './query-client'
+export * from './QueryClient';
