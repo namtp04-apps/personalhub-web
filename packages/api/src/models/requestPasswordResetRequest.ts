@@ -5,7 +5,6 @@
  * OpenAPI spec version: v1
  */
 
-export interface VerifyRegistrationRequest {
-  /** @minLength 1 */
-  token: string;
+export interface RequestPasswordResetRequest {
+  email?: string;
 }

@@ -20,14 +20,15 @@ import type {
   ApiResponseRegisterUseCaseResult,
   ApiResponseString,
   ApiResponseVerifyRegistrationResponse,
-  ForgotPasswordRequest,
-  ForgotPasswordResetRequest,
-  ForgotPasswordVerifyRequest,
   LoginRequest,
   RegisterRequest,
+  RequestPasswordResetRequest,
   ResendVerifyRegistrationRequest,
+  ResetPasswordRequest,
   VerifyAccountByOtpRequest,
-  VerifyAccountByTokenRequest
+  VerifyAccountByTokenRequest,
+  VerifyPasswordResetByOtpRequest,
+  VerifyPasswordResetByTokenRequest
 } from '../../models';
 
 import { customInstance } from '../../mutator/custom-instance';
@@ -36,16 +37,16 @@ import type { ErrorType , BodyType } from '../../mutator/custom-instance';
 
 
 
-export const resetForgotPassword = (
-    forgotPasswordResetRequest: BodyType<ForgotPasswordResetRequest>,
+export const resetPassword = (
+    resetPasswordRequest: BodyType<ResetPasswordRequest>,
  signal?: AbortSignal
 ) => {
 
 
       return customInstance<ApiResponseString>(
-      {url: `/api/v1/auth/forgot-password/reset`, method: 'PUT',
+      {url: `/api/v1/auth/password-reset/reset`, method: 'PUT',
       headers: {'Content-Type': 'application/json', },
-      data: forgotPasswordResetRequest, signal
+      data: resetPasswordRequest, signal
     },
       );
     }
@@ -53,13 +54,13 @@ export const resetForgotPassword = (
 
 
 
-export const getResetForgotPasswordMutationKey = () => ['resetForgotPassword'] as const;
+export const getResetPasswordMutationKey = () => ['resetPassword'] as const;
 
-export const getResetForgotPasswordMutationOptions = <TError = ErrorType<ApiErrorResponse>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resetForgotPassword>>, TError,ResetForgotPasswordMutationVariables, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof resetForgotPassword>>, TError,ResetForgotPasswordMutationVariables, TContext> => {
+export const getResetPasswordMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resetPassword>>, TError,ResetPasswordMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof resetPassword>>, TError,ResetPasswordMutationVariables, TContext> => {
 
-const mutationKey = getResetForgotPasswordMutationKey();
+const mutationKey = getResetPasswordMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -69,10 +70,10 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof resetForgotPassword>>, ResetForgotPasswordMutationVariables> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof resetPassword>>, ResetPasswordMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  resetForgotPassword(data,)
+          return  resetPassword(data,)
         }
 
 
@@ -82,20 +83,20 @@ const {mutation: mutationOptions} = options ?
 
   return  { mutationFn, ...mutationOptions }}
 
-    export type ResetForgotPasswordMutationResult = NonNullable<Awaited<ReturnType<typeof resetForgotPassword>>>
-    export type ResetForgotPasswordMutationBody = BodyType<ForgotPasswordResetRequest>
-    export type ResetForgotPasswordMutationError = ErrorType<ApiErrorResponse>
-    export type ResetForgotPasswordMutationVariables = {data: BodyType<ForgotPasswordResetRequest>}
+    export type ResetPasswordMutationResult = NonNullable<Awaited<ReturnType<typeof resetPassword>>>
+    export type ResetPasswordMutationBody = BodyType<ResetPasswordRequest>
+    export type ResetPasswordMutationError = ErrorType<ApiErrorResponse>
+    export type ResetPasswordMutationVariables = {data: BodyType<ResetPasswordRequest>}
 
-    export const useResetForgotPassword = <TError = ErrorType<ApiErrorResponse>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resetForgotPassword>>, TError,ResetForgotPasswordMutationVariables, TContext>, }
+    export const useResetPassword = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resetPassword>>, TError,ResetPasswordMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof resetForgotPassword>>,
+        Awaited<ReturnType<typeof resetPassword>>,
         TError,
-        ResetForgotPasswordMutationVariables,
+        ResetPasswordMutationVariables,
         TContext
       > => {
-      return useMutation(getResetForgotPasswordMutationOptions(options), queryClient);
+      return useMutation(getResetPasswordMutationOptions(options), queryClient);
     }
     export const register = (
     registerRequest: BodyType<RegisterRequest>,
@@ -217,6 +218,189 @@ const {mutation: mutationOptions} = options ?
       > => {
       return useMutation(getRefreshTokenMutationOptions(options), queryClient);
     }
+    export const requestPasswordReset = (
+    requestPasswordResetRequest: BodyType<RequestPasswordResetRequest>,
+ signal?: AbortSignal
+) => {
+
+
+      return customInstance<ApiResponseString>(
+      {url: `/api/v1/auth/password-reset`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: requestPasswordResetRequest, signal
+    },
+      );
+    }
+
+
+
+
+export const getRequestPasswordResetMutationKey = () => ['requestPasswordReset'] as const;
+
+export const getRequestPasswordResetMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestPasswordReset>>, TError,RequestPasswordResetMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof requestPasswordReset>>, TError,RequestPasswordResetMutationVariables, TContext> => {
+
+const mutationKey = getRequestPasswordResetMutationKey();
+const {mutation: mutationOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof requestPasswordReset>>, RequestPasswordResetMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  requestPasswordReset(data,)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RequestPasswordResetMutationResult = NonNullable<Awaited<ReturnType<typeof requestPasswordReset>>>
+    export type RequestPasswordResetMutationBody = BodyType<RequestPasswordResetRequest>
+    export type RequestPasswordResetMutationError = ErrorType<ApiErrorResponse>
+    export type RequestPasswordResetMutationVariables = {data: BodyType<RequestPasswordResetRequest>}
+
+    export const useRequestPasswordReset = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestPasswordReset>>, TError,RequestPasswordResetMutationVariables, TContext>, }
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof requestPasswordReset>>,
+        TError,
+        RequestPasswordResetMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRequestPasswordResetMutationOptions(options), queryClient);
+    }
+    export const verifyPasswordResetByOtp = (
+    verifyPasswordResetByOtpRequest: BodyType<VerifyPasswordResetByOtpRequest>,
+ signal?: AbortSignal
+) => {
+
+
+      return customInstance<ApiResponseString>(
+      {url: `/api/v1/auth/password-reset/otp`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: verifyPasswordResetByOtpRequest, signal
+    },
+      );
+    }
+
+
+
+
+export const getVerifyPasswordResetByOtpMutationKey = () => ['verifyPasswordResetByOtp'] as const;
+
+export const getVerifyPasswordResetByOtpMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyPasswordResetByOtp>>, TError,VerifyPasswordResetByOtpMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof verifyPasswordResetByOtp>>, TError,VerifyPasswordResetByOtpMutationVariables, TContext> => {
+
+const mutationKey = getVerifyPasswordResetByOtpMutationKey();
+const {mutation: mutationOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof verifyPasswordResetByOtp>>, VerifyPasswordResetByOtpMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  verifyPasswordResetByOtp(data,)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type VerifyPasswordResetByOtpMutationResult = NonNullable<Awaited<ReturnType<typeof verifyPasswordResetByOtp>>>
+    export type VerifyPasswordResetByOtpMutationBody = BodyType<VerifyPasswordResetByOtpRequest>
+    export type VerifyPasswordResetByOtpMutationError = ErrorType<ApiErrorResponse>
+    export type VerifyPasswordResetByOtpMutationVariables = {data: BodyType<VerifyPasswordResetByOtpRequest>}
+
+    export const useVerifyPasswordResetByOtp = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyPasswordResetByOtp>>, TError,VerifyPasswordResetByOtpMutationVariables, TContext>, }
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof verifyPasswordResetByOtp>>,
+        TError,
+        VerifyPasswordResetByOtpMutationVariables,
+        TContext
+      > => {
+      return useMutation(getVerifyPasswordResetByOtpMutationOptions(options), queryClient);
+    }
+    export const verifyPasswordResetByToken = (
+    verifyPasswordResetByTokenRequest: BodyType<VerifyPasswordResetByTokenRequest>,
+ signal?: AbortSignal
+) => {
+
+
+      return customInstance<ApiResponseString>(
+      {url: `/api/v1/auth/password-reset/link`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: verifyPasswordResetByTokenRequest, signal
+    },
+      );
+    }
+
+
+
+
+export const getVerifyPasswordResetByTokenMutationKey = () => ['verifyPasswordResetByToken'] as const;
+
+export const getVerifyPasswordResetByTokenMutationOptions = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyPasswordResetByToken>>, TError,VerifyPasswordResetByTokenMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof verifyPasswordResetByToken>>, TError,VerifyPasswordResetByTokenMutationVariables, TContext> => {
+
+const mutationKey = getVerifyPasswordResetByTokenMutationKey();
+const {mutation: mutationOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof verifyPasswordResetByToken>>, VerifyPasswordResetByTokenMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  verifyPasswordResetByToken(data,)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type VerifyPasswordResetByTokenMutationResult = NonNullable<Awaited<ReturnType<typeof verifyPasswordResetByToken>>>
+    export type VerifyPasswordResetByTokenMutationBody = BodyType<VerifyPasswordResetByTokenRequest>
+    export type VerifyPasswordResetByTokenMutationError = ErrorType<ApiErrorResponse>
+    export type VerifyPasswordResetByTokenMutationVariables = {data: BodyType<VerifyPasswordResetByTokenRequest>}
+
+    export const useVerifyPasswordResetByToken = <TError = ErrorType<ApiErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyPasswordResetByToken>>, TError,VerifyPasswordResetByTokenMutationVariables, TContext>, }
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof verifyPasswordResetByToken>>,
+        TError,
+        VerifyPasswordResetByTokenMutationVariables,
+        TContext
+      > => {
+      return useMutation(getVerifyPasswordResetByTokenMutationOptions(options), queryClient);
+    }
     export const logout = (
 
  signal?: AbortSignal
@@ -336,128 +520,6 @@ const {mutation: mutationOptions} = options ?
         TContext
       > => {
       return useMutation(getLoginMutationOptions(options), queryClient);
-    }
-    export const requestForgotPassword = (
-    forgotPasswordRequest: BodyType<ForgotPasswordRequest>,
- signal?: AbortSignal
-) => {
-
-
-      return customInstance<ApiResponseString>(
-      {url: `/api/v1/auth/forgot-password`, method: 'POST',
-      headers: {'Content-Type': 'application/json', },
-      data: forgotPasswordRequest, signal
-    },
-      );
-    }
-
-
-
-
-export const getRequestForgotPasswordMutationKey = () => ['requestForgotPassword'] as const;
-
-export const getRequestForgotPasswordMutationOptions = <TError = ErrorType<ApiErrorResponse>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestForgotPassword>>, TError,RequestForgotPasswordMutationVariables, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof requestForgotPassword>>, TError,RequestForgotPasswordMutationVariables, TContext> => {
-
-const mutationKey = getRequestForgotPasswordMutationKey();
-const {mutation: mutationOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof requestForgotPassword>>, RequestForgotPasswordMutationVariables> = (props) => {
-          const {data} = props ?? {};
-
-          return  requestForgotPassword(data,)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type RequestForgotPasswordMutationResult = NonNullable<Awaited<ReturnType<typeof requestForgotPassword>>>
-    export type RequestForgotPasswordMutationBody = BodyType<ForgotPasswordRequest>
-    export type RequestForgotPasswordMutationError = ErrorType<ApiErrorResponse>
-    export type RequestForgotPasswordMutationVariables = {data: BodyType<ForgotPasswordRequest>}
-
-    export const useRequestForgotPassword = <TError = ErrorType<ApiErrorResponse>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestForgotPassword>>, TError,RequestForgotPasswordMutationVariables, TContext>, }
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof requestForgotPassword>>,
-        TError,
-        RequestForgotPasswordMutationVariables,
-        TContext
-      > => {
-      return useMutation(getRequestForgotPasswordMutationOptions(options), queryClient);
-    }
-    export const verifyForgotPassword = (
-    forgotPasswordVerifyRequest: BodyType<ForgotPasswordVerifyRequest>,
- signal?: AbortSignal
-) => {
-
-
-      return customInstance<ApiResponseString>(
-      {url: `/api/v1/auth/forgot-password/verify`, method: 'POST',
-      headers: {'Content-Type': 'application/json', },
-      data: forgotPasswordVerifyRequest, signal
-    },
-      );
-    }
-
-
-
-
-export const getVerifyForgotPasswordMutationKey = () => ['verifyForgotPassword'] as const;
-
-export const getVerifyForgotPasswordMutationOptions = <TError = ErrorType<ApiErrorResponse>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyForgotPassword>>, TError,VerifyForgotPasswordMutationVariables, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof verifyForgotPassword>>, TError,VerifyForgotPasswordMutationVariables, TContext> => {
-
-const mutationKey = getVerifyForgotPasswordMutationKey();
-const {mutation: mutationOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof verifyForgotPassword>>, VerifyForgotPasswordMutationVariables> = (props) => {
-          const {data} = props ?? {};
-
-          return  verifyForgotPassword(data,)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type VerifyForgotPasswordMutationResult = NonNullable<Awaited<ReturnType<typeof verifyForgotPassword>>>
-    export type VerifyForgotPasswordMutationBody = BodyType<ForgotPasswordVerifyRequest>
-    export type VerifyForgotPasswordMutationError = ErrorType<ApiErrorResponse>
-    export type VerifyForgotPasswordMutationVariables = {data: BodyType<ForgotPasswordVerifyRequest>}
-
-    export const useVerifyForgotPassword = <TError = ErrorType<ApiErrorResponse>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyForgotPassword>>, TError,VerifyForgotPasswordMutationVariables, TContext>, }
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof verifyForgotPassword>>,
-        TError,
-        VerifyForgotPasswordMutationVariables,
-        TContext
-      > => {
-      return useMutation(getVerifyForgotPasswordMutationOptions(options), queryClient);
     }
     export const resendAccountVerification = (
     resendVerifyRegistrationRequest: BodyType<ResendVerifyRegistrationRequest>,

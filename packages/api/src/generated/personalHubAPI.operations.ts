@@ -36,15 +36,14 @@ import type {
   CreateExpenseRequest,
   CreateUploadFileRequest,
   ExportExpensesRequest,
-  ForgotPasswordRequest,
-  ForgotPasswordResetRequest,
-  ForgotPasswordVerifyRequest,
   GetExpenseReportCategoriesParams,
   GetExpenseReportOverviewParams,
   GetExpenseReportTrendsParams,
   LoginRequest,
   RegisterRequest,
+  RequestPasswordResetRequest,
   ResendVerifyRegistrationRequest,
+  ResetPasswordRequest,
   SearchArchivedExpensesParams,
   SearchExpenseCategoriesParams,
   SearchExpensesParams,
@@ -52,7 +51,9 @@ import type {
   UpdateExpenseRequest,
   UpdateProfileRequest,
   VerifyAccountByOtpRequest,
-  VerifyAccountByTokenRequest
+  VerifyAccountByTokenRequest,
+  VerifyPasswordResetByOtpRequest,
+  VerifyPasswordResetByTokenRequest
 } from '../models';
 
 
@@ -558,13 +559,13 @@ export const operations = {
     "mock": null,
     "deprecated": false
   },
-  "requestForgotPassword": {
-    "operationId": "requestForgotPassword",
-    "operationName": "requestForgotPassword",
+  "requestPasswordReset": {
+    "operationId": "requestPasswordReset",
+    "operationName": "requestPasswordReset",
     "method": "POST",
-    "path": "/api/v1/auth/forgot-password",
-    "url": "/api/v1/auth/forgot-password",
-    "route": "POST /api/v1/auth/forgot-password",
+    "path": "/api/v1/auth/password-reset",
+    "url": "/api/v1/auth/password-reset",
+    "route": "POST /api/v1/auth/password-reset",
     "tag": "auth-controller",
     "tags": [
       "Auth Controller"
@@ -610,13 +611,13 @@ export const operations = {
     "mock": null,
     "deprecated": false
   },
-  "resetForgotPassword": {
-    "operationId": "resetForgotPassword",
-    "operationName": "resetForgotPassword",
+  "resetPassword": {
+    "operationId": "resetPassword",
+    "operationName": "resetPassword",
     "method": "PUT",
-    "path": "/api/v1/auth/forgot-password/reset",
-    "url": "/api/v1/auth/forgot-password/reset",
-    "route": "PUT /api/v1/auth/forgot-password/reset",
+    "path": "/api/v1/auth/password-reset/reset",
+    "url": "/api/v1/auth/password-reset/reset",
+    "route": "PUT /api/v1/auth/password-reset/reset",
     "tag": "auth-controller",
     "tags": [
       "Auth Controller"
@@ -930,13 +931,39 @@ export const operations = {
     "mock": null,
     "deprecated": false
   },
-  "verifyForgotPassword": {
-    "operationId": "verifyForgotPassword",
-    "operationName": "verifyForgotPassword",
+  "verifyPasswordResetByOtp": {
+    "operationId": "verifyPasswordResetByOtp",
+    "operationName": "verifyPasswordResetByOtp",
     "method": "POST",
-    "path": "/api/v1/auth/forgot-password/verify",
-    "url": "/api/v1/auth/forgot-password/verify",
-    "route": "POST /api/v1/auth/forgot-password/verify",
+    "path": "/api/v1/auth/password-reset/otp",
+    "url": "/api/v1/auth/password-reset/otp",
+    "route": "POST /api/v1/auth/password-reset/otp",
+    "tag": "auth-controller",
+    "tags": [
+      "Auth Controller"
+    ],
+    "pathParams": [],
+    "queryParams": [],
+    "serialization": {
+      "explode": [],
+      "arrayFormat": [],
+      "deepObject": [],
+      "explodeOnly": true
+    },
+    "body": {
+      "contentType": "application/json",
+      "required": true
+    },
+    "mock": null,
+    "deprecated": false
+  },
+  "verifyPasswordResetByToken": {
+    "operationId": "verifyPasswordResetByToken",
+    "operationName": "verifyPasswordResetByToken",
+    "method": "POST",
+    "path": "/api/v1/auth/password-reset/link",
+    "url": "/api/v1/auth/password-reset/link",
+    "route": "POST /api/v1/auth/password-reset/link",
     "tag": "auth-controller",
     "tags": [
       "Auth Controller"
@@ -1114,10 +1141,10 @@ export type OperationTypes = {
     response: ApiResponseRegisterUseCaseResult;
     error: ApiErrorResponse;
   };
-  "requestForgotPassword": {
+  "requestPasswordReset": {
     pathParams: never;
     query: never;
-    body: ForgotPasswordRequest;
+    body: RequestPasswordResetRequest;
     headers: never;
     response: ApiResponseString;
     error: ApiErrorResponse;
@@ -1130,10 +1157,10 @@ export type OperationTypes = {
     response: ApiResponseString;
     error: ApiErrorResponse;
   };
-  "resetForgotPassword": {
+  "resetPassword": {
     pathParams: never;
     query: never;
-    body: ForgotPasswordResetRequest;
+    body: ResetPasswordRequest;
     headers: never;
     response: ApiResponseString;
     error: ApiErrorResponse;
@@ -1218,10 +1245,18 @@ export type OperationTypes = {
     response: ApiResponseVerifyRegistrationResponse;
     error: ApiErrorResponse;
   };
-  "verifyForgotPassword": {
+  "verifyPasswordResetByOtp": {
     pathParams: never;
     query: never;
-    body: ForgotPasswordVerifyRequest;
+    body: VerifyPasswordResetByOtpRequest;
+    headers: never;
+    response: ApiResponseString;
+    error: ApiErrorResponse;
+  };
+  "verifyPasswordResetByToken": {
+    pathParams: never;
+    query: never;
+    body: VerifyPasswordResetByTokenRequest;
     headers: never;
     response: ApiResponseString;
     error: ApiErrorResponse;

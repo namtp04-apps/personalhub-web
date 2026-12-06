@@ -5,7 +5,7 @@
  * OpenAPI spec version: v1
  */
 
-export interface ForgotPasswordResetRequest {
-  newPassword?: string;
-  confirmPassword?: string;
+export interface VerifyPasswordResetByTokenRequest {
+  email?: string;
+  token?: string;
 }

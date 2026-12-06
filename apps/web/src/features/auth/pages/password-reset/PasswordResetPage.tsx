@@ -1,11 +1,11 @@
 import { AppLink } from '@/components/navigation';
 import { Button, Description, Fieldset, Surface, toast } from '@repo/ui';
 import { PasswordResetFormInline } from '../../components';
-import { useRequestForgotPassword } from '@repo/api';
+import { useRequestPasswordReset } from '@repo/api';
 import type { PasswordResetSchemaValues } from '../../schemas';
 
 export const PasswordResetPage = () => {
-  const command = useRequestForgotPassword({
+  const command = useRequestPasswordReset({
     mutation: {
       onError: (error) => {
         toast.error(error.response?.data.message);

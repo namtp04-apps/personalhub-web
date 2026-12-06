@@ -5,7 +5,7 @@
  * OpenAPI spec version: v1
  */
 
-export type GetReportCategoriesParams = {
-  from?: string;
-  to?: string;
-};
+export interface VerifyPasswordResetByOtpRequest {
+  email?: string;
+  otp?: string;
+}
