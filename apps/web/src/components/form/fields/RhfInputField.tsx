@@ -31,7 +31,7 @@ export const RhfInputField = <TFieldValues extends FormValues>(props: Props<TFie
       render={({ field, fieldState }) => (
         <div className="grid">
           {label && (
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1 mb-1">
               <Label>{label}</Label>
               {required && <span className="text-red-600">*</span>}
             </div>

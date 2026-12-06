@@ -1,1 +1,2 @@
-export { RhfInputField } from './RhfInputField';
+export * from './RhfInputField';
+export * from './RhfOtpField';

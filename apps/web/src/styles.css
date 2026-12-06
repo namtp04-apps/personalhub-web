@@ -11,6 +11,10 @@ body,
   height: 100%;
 }
 
+html {
+  font-size: 16px;
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -18,4 +22,16 @@ body {
 
 :root {
   --radius: 0.125rem;
+}
+
+.button {
+  height: 2.5rem;
+}
+
+.form-heading__title {
+  font-size: 1.25rem;
+}
+
+.form-heading__description {
+font-size: 0.875rem;
 }
