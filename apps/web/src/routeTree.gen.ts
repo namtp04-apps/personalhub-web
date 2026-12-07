@@ -14,10 +14,12 @@ import { Route as AuthLoginRouteImport } from './routes/_auth/login'
 import { Route as AuthSignupRouteImport } from './routes/_auth/signup'
 import { Route as AuthAccountVerificationsIndexRouteImport } from './routes/_auth/account-verifications/index'
 import { Route as AuthPasswordResetIndexRouteImport } from './routes/_auth/password-reset/index'
+import { Route as AuthPasswordResetResetRouteImport } from './routes/_auth/password-reset/reset'
+import { Route as AuthPasswordResetVerifyOtpRouteImport } from './routes/_auth/password-reset/verify-otp'
 import { Route as ProtectedExpenseCategoriesIndexRouteImport } from './routes/_protected/expense-categories/index'
 import { Route as ProtectedExpensesIndexRouteImport } from './routes/_protected/expenses/index'
 import { Route as AuthAccountVerificationsConfirmTokenRouteImport } from './routes/_auth/account-verifications/confirm.$token'
-import { Route as AuthPasswordResetConfirmTokenRouteImport } from './routes/_auth/password-reset/confirm.$token'
+import { Route as AuthPasswordResetVerifyTokenTokenRouteImport } from './routes/_auth/password-reset/verify-token.$token'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -45,6 +47,17 @@ const AuthPasswordResetIndexRoute = AuthPasswordResetIndexRouteImport.update({
   path: '/password-reset/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthPasswordResetResetRoute = AuthPasswordResetResetRouteImport.update({
+  id: '/_auth/password-reset/reset',
+  path: '/password-reset/reset',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthPasswordResetVerifyOtpRoute =
+  AuthPasswordResetVerifyOtpRouteImport.update({
+    id: '/_auth/password-reset/verify-otp',
+    path: '/password-reset/verify-otp',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ProtectedExpenseCategoriesIndexRoute =
   ProtectedExpenseCategoriesIndexRouteImport.update({
     id: '/_protected/expense-categories/',
@@ -62,10 +75,10 @@ const AuthAccountVerificationsConfirmTokenRoute =
     path: '/account-verifications/confirm/$token',
     getParentRoute: () => rootRouteImport,
   } as any)
-const AuthPasswordResetConfirmTokenRoute =
-  AuthPasswordResetConfirmTokenRouteImport.update({
-    id: '/_auth/password-reset/confirm/$token',
-    path: '/password-reset/confirm/$token',
+const AuthPasswordResetVerifyTokenTokenRoute =
+  AuthPasswordResetVerifyTokenTokenRouteImport.update({
+    id: '/_auth/password-reset/verify-token/$token',
+    path: '/password-reset/verify-token/$token',
     getParentRoute: () => rootRouteImport,
   } as any)
 
@@ -73,35 +86,41 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof AuthLoginRoute
   '/signup': typeof AuthSignupRoute
+  '/password-reset/reset': typeof AuthPasswordResetResetRoute
+  '/password-reset/verify-otp': typeof AuthPasswordResetVerifyOtpRoute
   '/account-verifications/': typeof AuthAccountVerificationsIndexRoute
   '/password-reset/': typeof AuthPasswordResetIndexRoute
   '/expense-categories/': typeof ProtectedExpenseCategoriesIndexRoute
   '/expenses/': typeof ProtectedExpensesIndexRoute
   '/account-verifications/confirm/$token': typeof AuthAccountVerificationsConfirmTokenRoute
-  '/password-reset/confirm/$token': typeof AuthPasswordResetConfirmTokenRoute
+  '/password-reset/verify-token/$token': typeof AuthPasswordResetVerifyTokenTokenRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof AuthLoginRoute
   '/signup': typeof AuthSignupRoute
+  '/password-reset/reset': typeof AuthPasswordResetResetRoute
+  '/password-reset/verify-otp': typeof AuthPasswordResetVerifyOtpRoute
   '/account-verifications': typeof AuthAccountVerificationsIndexRoute
   '/password-reset': typeof AuthPasswordResetIndexRoute
   '/expense-categories': typeof ProtectedExpenseCategoriesIndexRoute
   '/expenses': typeof ProtectedExpensesIndexRoute
   '/account-verifications/confirm/$token': typeof AuthAccountVerificationsConfirmTokenRoute
-  '/password-reset/confirm/$token': typeof AuthPasswordResetConfirmTokenRoute
+  '/password-reset/verify-token/$token': typeof AuthPasswordResetVerifyTokenTokenRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_auth/login': typeof AuthLoginRoute
   '/_auth/signup': typeof AuthSignupRoute
+  '/_auth/password-reset/reset': typeof AuthPasswordResetResetRoute
+  '/_auth/password-reset/verify-otp': typeof AuthPasswordResetVerifyOtpRoute
   '/_auth/account-verifications/': typeof AuthAccountVerificationsIndexRoute
   '/_auth/password-reset/': typeof AuthPasswordResetIndexRoute
   '/_protected/expense-categories/': typeof ProtectedExpenseCategoriesIndexRoute
   '/_protected/expenses/': typeof ProtectedExpensesIndexRoute
   '/_auth/account-verifications/confirm/$token': typeof AuthAccountVerificationsConfirmTokenRoute
-  '/_auth/password-reset/confirm/$token': typeof AuthPasswordResetConfirmTokenRoute
+  '/_auth/password-reset/verify-token/$token': typeof AuthPasswordResetVerifyTokenTokenRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -109,46 +128,54 @@ export interface FileRouteTypes {
     | '/'
     | '/login'
     | '/signup'
+    | '/password-reset/reset'
+    | '/password-reset/verify-otp'
     | '/account-verifications/'
     | '/password-reset/'
     | '/expense-categories/'
     | '/expenses/'
     | '/account-verifications/confirm/$token'
-    | '/password-reset/confirm/$token'
+    | '/password-reset/verify-token/$token'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/login'
     | '/signup'
+    | '/password-reset/reset'
+    | '/password-reset/verify-otp'
     | '/account-verifications'
     | '/password-reset'
     | '/expense-categories'
     | '/expenses'
     | '/account-verifications/confirm/$token'
-    | '/password-reset/confirm/$token'
+    | '/password-reset/verify-token/$token'
   id:
     | '__root__'
     | '/'
     | '/_auth/login'
     | '/_auth/signup'
+    | '/_auth/password-reset/reset'
+    | '/_auth/password-reset/verify-otp'
     | '/_auth/account-verifications/'
     | '/_auth/password-reset/'
     | '/_protected/expense-categories/'
     | '/_protected/expenses/'
     | '/_auth/account-verifications/confirm/$token'
-    | '/_auth/password-reset/confirm/$token'
+    | '/_auth/password-reset/verify-token/$token'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthLoginRoute: typeof AuthLoginRoute
   AuthSignupRoute: typeof AuthSignupRoute
+  AuthPasswordResetResetRoute: typeof AuthPasswordResetResetRoute
+  AuthPasswordResetVerifyOtpRoute: typeof AuthPasswordResetVerifyOtpRoute
   AuthAccountVerificationsIndexRoute: typeof AuthAccountVerificationsIndexRoute
   AuthPasswordResetIndexRoute: typeof AuthPasswordResetIndexRoute
   ProtectedExpenseCategoriesIndexRoute: typeof ProtectedExpenseCategoriesIndexRoute
   ProtectedExpensesIndexRoute: typeof ProtectedExpensesIndexRoute
   AuthAccountVerificationsConfirmTokenRoute: typeof AuthAccountVerificationsConfirmTokenRoute
-  AuthPasswordResetConfirmTokenRoute: typeof AuthPasswordResetConfirmTokenRoute
+  AuthPasswordResetVerifyTokenTokenRoute: typeof AuthPasswordResetVerifyTokenTokenRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -188,6 +215,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthPasswordResetIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_auth/password-reset/reset': {
+      id: '/_auth/password-reset/reset'
+      path: '/password-reset/reset'
+      fullPath: '/password-reset/reset'
+      preLoaderRoute: typeof AuthPasswordResetResetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_auth/password-reset/verify-otp': {
+      id: '/_auth/password-reset/verify-otp'
+      path: '/password-reset/verify-otp'
+      fullPath: '/password-reset/verify-otp'
+      preLoaderRoute: typeof AuthPasswordResetVerifyOtpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_protected/expense-categories/': {
       id: '/_protected/expense-categories/'
       path: '/expense-categories'
@@ -209,11 +250,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthAccountVerificationsConfirmTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_auth/password-reset/confirm/$token': {
-      id: '/_auth/password-reset/confirm/$token'
-      path: '/password-reset/confirm/$token'
-      fullPath: '/password-reset/confirm/$token'
-      preLoaderRoute: typeof AuthPasswordResetConfirmTokenRouteImport
+    '/_auth/password-reset/verify-token/$token': {
+      id: '/_auth/password-reset/verify-token/$token'
+      path: '/password-reset/verify-token/$token'
+      fullPath: '/password-reset/verify-token/$token'
+      preLoaderRoute: typeof AuthPasswordResetVerifyTokenTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -223,13 +264,16 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthLoginRoute: AuthLoginRoute,
   AuthSignupRoute: AuthSignupRoute,
+  AuthPasswordResetResetRoute: AuthPasswordResetResetRoute,
+  AuthPasswordResetVerifyOtpRoute: AuthPasswordResetVerifyOtpRoute,
   AuthAccountVerificationsIndexRoute: AuthAccountVerificationsIndexRoute,
   AuthPasswordResetIndexRoute: AuthPasswordResetIndexRoute,
   ProtectedExpenseCategoriesIndexRoute: ProtectedExpenseCategoriesIndexRoute,
   ProtectedExpensesIndexRoute: ProtectedExpensesIndexRoute,
   AuthAccountVerificationsConfirmTokenRoute:
     AuthAccountVerificationsConfirmTokenRoute,
-  AuthPasswordResetConfirmTokenRoute: AuthPasswordResetConfirmTokenRoute,
+  AuthPasswordResetVerifyTokenTokenRoute:
+    AuthPasswordResetVerifyTokenTokenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

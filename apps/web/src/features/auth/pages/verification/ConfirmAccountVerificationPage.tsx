@@ -1,3 +1,4 @@
+import { RoutePending } from '@/components/router';
 import { Route } from '@/routes/_auth/account-verifications/confirm.$token';
 import { useVerifyAccountByToken } from '@repo/api';
 import { toast } from '@repo/ui';
@@ -35,5 +36,5 @@ export const ConfirmAccountVerificationPage = () => {
     handleVerifyAccount();
   }, [token]);
 
-  return null;
+  return <RoutePending />;
 };

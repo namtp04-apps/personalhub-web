@@ -3,8 +3,11 @@ import { Button, Description, Fieldset, Surface, toast } from '@repo/ui';
 import { PasswordResetFormInline } from '../../components';
 import { useRequestPasswordReset } from '@repo/api';
 import type { PasswordResetSchemaValues } from '../../schemas';
+import { useNavigate } from '@tanstack/react-router';
 
 export const PasswordResetPage = () => {
+  const navigate = useNavigate();
+
   const command = useRequestPasswordReset({
     mutation: {
       onError: (error) => {
@@ -12,6 +15,10 @@ export const PasswordResetPage = () => {
       },
       onSuccess: (data) => {
         toast.success(data.message);
+
+        navigate({
+          to: '/password-reset/verify-otp',
+        });
       },
     },
   });
@@ -26,7 +33,7 @@ export const PasswordResetPage = () => {
 
   return (
     <div className="max-w-sm mx-auto h-full grid place-items-center items-center">
-      <Surface className="min-w-sm">
+      <Surface className="grid gap-2 max-sm:px-3 w-full">
         <AppLink href="/login" className="link text-sm mb-8">
           Sign in
         </AppLink>

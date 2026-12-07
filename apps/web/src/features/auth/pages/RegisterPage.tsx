@@ -32,7 +32,7 @@ export const RegisterPage = () => {
 
   return (
     <div className="max-w-md mx-auto h-full grid place-items-center items-center">
-      <Surface className="grid gap-2 min-w-md">
+      <Surface className="grid gap-2 w-full max-sm:px-3">
         <Fieldset className="mb-2">
           <Fieldset.Legend className="mb-2 form-heading__title">Create your free account</Fieldset.Legend>
           <Description className="form-heading__description">

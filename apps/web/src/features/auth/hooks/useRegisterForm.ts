@@ -5,5 +5,7 @@ export function useRegisterForm() {
   return useForm({
     defaultValues: registerDefaultValues,
     resolver: zodResolver(registerSchema),
+    mode: 'onSubmit',
+    reValidateMode: 'onChange',
   });
 }

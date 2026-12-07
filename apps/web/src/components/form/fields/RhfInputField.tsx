@@ -29,7 +29,7 @@ export const RhfInputField = <TFieldValues extends FormValues>(props: Props<TFie
       name={name}
       control={control}
       render={({ field, fieldState }) => (
-        <div className="grid">
+        <div className="grid w-full">
           {label && (
             <div className="flex items-center gap-1 mb-1">
               <Label>{label}</Label>
@@ -45,6 +45,7 @@ export const RhfInputField = <TFieldValues extends FormValues>(props: Props<TFie
             autoFocus={fieldState.invalid}
             placeholder={placeholder}
             required={required}
+            className={'min-w-full'}
           />
           {description && <Description>{description}</Description>}
           {fieldState.error?.message && (

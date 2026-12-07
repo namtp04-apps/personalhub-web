@@ -34,7 +34,7 @@ export const LoginPage = () => {
 
   return (
     <div className="max-w-sm mx-auto h-full grid place-items-center items-center">
-      <Surface className="grid gap-2 min-w-sm">
+      <Surface className="grid gap-2 w-full max-sm:px-3">
         <Fieldset className="mb-2">
           <Fieldset.Legend className="mx-auto form-heading__title">Sign in to Personal Hub</Fieldset.Legend>
           <Description></Description>

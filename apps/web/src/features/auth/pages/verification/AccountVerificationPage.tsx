@@ -50,7 +50,7 @@ export const AccountVerificationPage = () => {
 
   return (
     <div className="max-w-sm mx-auto h-full grid place-items-center items-center">
-      <Surface className="min-w-sm">
+      <Surface className="grid gap-2 w-full max-sm:px-3">
         <div className="flex gap-2 justify-end mb-8">
           <Description className="text-sm">Already have an account?</Description>
           <AppLink href="/login" className="link text-sm">

@@ -36,6 +36,7 @@ export const RhfOtpField = <TFieldValues extends FormValues>(props: Props<TField
             isInvalid={fieldState.invalid}
             inputMode={mode}
             pattern="[0-9]+$"
+            className="min-w-full"
           >
             <InputOTP.Group>
               <InputOTP.Slot index={0} />
