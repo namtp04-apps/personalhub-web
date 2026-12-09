@@ -10,7 +10,7 @@ export interface ApiErrorResponse {
   status?: number;
   success?: boolean;
   message?: string;
-  code?: number;
+  code?: string;
   path?: string;
   timestamp?: string;
   details?: ApiErrorResponseDetails;

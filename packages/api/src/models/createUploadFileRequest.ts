@@ -6,7 +6,9 @@
  */
 
 export interface CreateUploadFileRequest {
-  originalFilename?: string;
-  contentType?: string;
+  /** @minLength 1 */
+  originalFilename: string;
+  /** @minLength 1 */
+  contentType: string;
   fileSize?: number;
 }

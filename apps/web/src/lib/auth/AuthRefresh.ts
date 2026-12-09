@@ -1,5 +1,6 @@
 import axios from 'axios';
-import { operations, setAccessToken, type ApiResponseAuthResponse } from '@repo/api';
+import { operations, type ApiResponseAuthResponse } from '@repo/api';
+import { useAuthStore } from '@/stores/auth';
 
 const refreshClient = axios.create({
   withCredentials: true,
@@ -15,7 +16,7 @@ export const refreshAccessToken = async () => {
       .then(({ data }: { data: ApiResponseAuthResponse }) => {
         const token = data.data?.accessToken || null;
 
-        setAccessToken(token);
+        useAuthStore.getState().setAccessToken(token);
 
         return token;
       })

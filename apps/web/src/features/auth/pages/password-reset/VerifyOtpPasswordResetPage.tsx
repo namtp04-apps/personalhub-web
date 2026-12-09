@@ -4,8 +4,10 @@ import type { AccountVerificationSchemaValues } from '../../schemas';
 import { AppLink } from '@/components/navigation';
 import { VerifyOtpPasswordResetFormInline } from '../../components';
 import { useNavigate } from '@tanstack/react-router';
+import { useAuthFlowStore } from '@/stores/auth';
 
 export const VerifyOtpPasswordResetPage = () => {
+  const authFlowStore = useAuthFlowStore();
   const navigate = useNavigate();
 
   const verify = useVerifyPasswordResetByOtp({
@@ -35,6 +37,7 @@ export const VerifyOtpPasswordResetPage = () => {
   const handleSubmit = async (data: AccountVerificationSchemaValues) => {
     await verify.mutateAsync({
       data: {
+        email: authFlowStore.email || undefined,
         otp: data.otp,
       },
     });
@@ -43,7 +46,7 @@ export const VerifyOtpPasswordResetPage = () => {
   const handleResendPassword = async () => {
     await resendPasswordReset.mutateAsync({
       data: {
-        email: 'nam71441@gmail.com',
+        email: authFlowStore.email || undefined,
       },
     });
   };
@@ -59,7 +62,7 @@ export const VerifyOtpPasswordResetPage = () => {
         </div>
         <Fieldset className="mb-6">
           <Fieldset.Legend className="mb-2 form-heading__title">Confirm your email address</Fieldset.Legend>
-          <Description className="form-heading__description">We have sent a code to smrlu005@gmail.com</Description>
+          <Description className="form-heading__description">We have sent a code to {authFlowStore.email}</Description>
           <Fieldset.Group>
             <VerifyOtpPasswordResetFormInline onSubmit={handleSubmit} />
           </Fieldset.Group>

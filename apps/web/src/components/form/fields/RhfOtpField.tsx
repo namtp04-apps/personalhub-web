@@ -22,10 +22,13 @@ export const RhfOtpField = <TFieldValues extends FormValues>(props: Props<TField
         <div className="grid">
           {label && (
             <div className="flex items-center gap-1 mb-3">
-              <Label className="text-base">{label}</Label>
+              <Label htmlFor={name} className="text-base">
+                {label}
+              </Label>
             </div>
           )}
           <InputOTP
+            id={name}
             isDisabled={disabled}
             maxLength={8}
             value={field.value}

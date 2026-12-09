@@ -1,5 +1,6 @@
 import { RoutePending } from '@/components/router';
 import { Route } from '@/routes/_auth/password-reset/verify-token.$token';
+import { useAuthFlowStore } from '@/stores/auth';
 import { useVerifyPasswordResetByToken } from '@repo/api';
 import { toast } from '@repo/ui';
 import { useNavigate } from '@tanstack/react-router';
@@ -7,6 +8,7 @@ import { useCallback, useEffect } from 'react';
 
 export const VerifyTokenPasswordResetPage = () => {
   const { token } = Route.useParams();
+  const authFlowStore = useAuthFlowStore();
   const navigate = useNavigate();
 
   const confirm = useVerifyPasswordResetByToken({
@@ -27,7 +29,7 @@ export const VerifyTokenPasswordResetPage = () => {
   const handleConfirm = useCallback(() => {
     confirm.mutate({
       data: {
-        email: 'nam71441@gmail.com',
+        email: authFlowStore.email || undefined,
         token: token,
       },
     });

@@ -6,6 +6,11 @@
  */
 
 export interface VerifyPasswordResetByOtpRequest {
-  email?: string;
-  otp?: string;
+  /** @minLength 1 */
+  email: string;
+  /**
+     * @minLength 1
+     * @pattern ^\d{8}$
+     */
+  otp: string;
 }

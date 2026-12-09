@@ -8,4 +8,6 @@
 export interface VerifyAccountByTokenRequest {
   /** @minLength 1 */
   token: string;
+  /** @minLength 1 */
+  email: string;
 }

@@ -1,5 +1,15 @@
-import { Description, Input, Label } from '@repo/ui';
+import { AppIcon, Description, InputGroup, Label, type IconName } from '@repo/ui';
 import { FieldController, type FieldControl, type FormFieldPath, type FormValues } from '@repo/form';
+
+type PrefixProps =
+  | {
+      type: 'icon';
+      value: IconName;
+    }
+  | {
+      type: 'text';
+      value: string;
+    };
 
 interface Props<TFieldValues extends FormValues> {
   control: FieldControl<TFieldValues>;
@@ -10,6 +20,9 @@ interface Props<TFieldValues extends FormValues> {
   description?: string;
   placeholder?: string;
   autoComplete?: string;
+
+  prefix?: PrefixProps;
+  suffix?: PrefixProps;
 }
 
 export const RhfInputField = <TFieldValues extends FormValues>(props: Props<TFieldValues>) => {
@@ -22,6 +35,8 @@ export const RhfInputField = <TFieldValues extends FormValues>(props: Props<TFie
     placeholder,
     control,
     autoComplete,
+    prefix,
+    suffix,
   } = props;
 
   return (
@@ -32,21 +47,35 @@ export const RhfInputField = <TFieldValues extends FormValues>(props: Props<TFie
         <div className="grid w-full">
           {label && (
             <div className="flex items-center gap-1 mb-1">
-              <Label>{label}</Label>
+              <Label htmlFor={name}>{label}</Label>
               {required && <span className="text-red-600">*</span>}
             </div>
           )}
-          <Input
-            type={type}
-            value={field.value}
-            onChange={field.onChange}
-            onBlur={field.onBlur}
-            autoComplete={autoComplete}
-            autoFocus={fieldState.invalid}
-            placeholder={placeholder}
-            required={required}
-            className={'min-w-full'}
-          />
+          <InputGroup>
+            {prefix && (
+              <InputGroup.Prefix>
+                {prefix?.type === 'icon' ? <AppIcon name={prefix.value} /> : prefix?.value}
+              </InputGroup.Prefix>
+            )}
+            <InputGroup.Input
+              id={name}
+              type={type}
+              value={field.value}
+              onChange={field.onChange}
+              onBlur={field.onBlur}
+              autoComplete={autoComplete}
+              autoFocus={fieldState.invalid}
+              placeholder={placeholder}
+              required={required}
+              className={'min-w-full'}
+            />
+            {suffix && (
+              <InputGroup.Suffix>
+                {suffix?.type === 'icon' ? <AppIcon name={suffix.value} /> : suffix?.value}
+              </InputGroup.Suffix>
+            )}
+          </InputGroup>
+
           {description && <Description>{description}</Description>}
           {fieldState.error?.message && (
             <Description className="text-red-500 mt-1.5">{fieldState.error?.message}</Description>

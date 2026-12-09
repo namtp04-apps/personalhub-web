@@ -6,5 +6,6 @@
  */
 
 export interface RequestPasswordResetRequest {
-  email?: string;
+  /** @minLength 1 */
+  email: string;
 }

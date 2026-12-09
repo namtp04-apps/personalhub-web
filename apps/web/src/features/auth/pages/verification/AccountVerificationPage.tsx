@@ -4,9 +4,11 @@ import type { AccountVerificationSchemaValues } from '../../schemas';
 import { AppLink } from '@/components/navigation';
 import { AccountVerificationFormInline } from '../../components';
 import { useNavigate } from '@tanstack/react-router';
+import { useAuthFlowStore } from '@/stores/auth';
 
 export const AccountVerificationPage = () => {
   const navigate = useNavigate();
+  const authFlowStore = useAuthFlowStore();
 
   const resendVerification = useResendAccountVerification({
     mutation: {
@@ -25,6 +27,7 @@ export const AccountVerificationPage = () => {
       },
       onSuccess: (data) => {
         toast.success(data.message);
+        authFlowStore.clear();
         navigate({
           to: '/',
         });
@@ -43,7 +46,7 @@ export const AccountVerificationPage = () => {
   const handleResendVerification = async () => {
     await resendVerification.mutateAsync({
       data: {
-        email: 'nam71441@gmail.com',
+        email: authFlowStore.email || undefined,
       },
     });
   };
@@ -59,7 +62,7 @@ export const AccountVerificationPage = () => {
         </div>
         <Fieldset className="mb-6">
           <Fieldset.Legend className="mb-2 form-heading__title">Confirm your email address</Fieldset.Legend>
-          <Description className="form-heading__description">We have sent a code to smrlu005@gmail.com</Description>
+          <Description className="form-heading__description">We have sent a code to {authFlowStore.email}</Description>
           <Fieldset.Group>
             <AccountVerificationFormInline onSubmit={handleSubmit} />
           </Fieldset.Group>

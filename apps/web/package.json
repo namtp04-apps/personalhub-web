@@ -26,7 +26,8 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-hook-form": "^7.92.0",
-    "tailwindcss": "^4.1.18"
+    "tailwindcss": "^4.1.18",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",

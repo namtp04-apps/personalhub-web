@@ -6,9 +6,18 @@
  */
 
 export interface RegisterRequest {
-  email?: string;
-  password?: string;
-  confirmPassword?: string;
+  /** @minLength 1 */
+  email: string;
+  /**
+     * @minLength 1
+     * @pattern ^(?=.*[A-Za-z])(?=.*\d)(?=.*[!@]).{8,}$
+     */
+  password: string;
+  /**
+     * @minLength 1
+     * @pattern ^(?=.*[A-Za-z])(?=.*\d)(?=.*[!@]).{8,}$
+     */
+  confirmPassword: string;
   firstName?: string;
   lastName?: string;
   dob?: string;

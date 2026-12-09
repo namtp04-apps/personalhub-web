@@ -6,6 +6,8 @@
  */
 
 export interface VerifyPasswordResetByTokenRequest {
-  email?: string;
-  token?: string;
+  /** @minLength 1 */
+  email: string;
+  /** @minLength 1 */
+  token: string;
 }

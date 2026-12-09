@@ -3,8 +3,10 @@ import { Button, Description, Fieldset, Surface, toast } from '@repo/ui';
 import { useNavigate } from '@tanstack/react-router';
 import type { ResetPasswordSchemaValues } from '../../schemas';
 import { ResetPasswordFormInline } from '../../components';
+import { useAuthFlowStore } from '@/stores/auth';
 
 export const ResetPasswordPage = () => {
+  const authFlowStore = useAuthFlowStore();
   const navigate = useNavigate();
 
   const register = useResetPassword({
@@ -29,6 +31,8 @@ export const ResetPasswordPage = () => {
         newPassword: data.password,
       },
     });
+
+    authFlowStore.clear();
   };
 
   return (

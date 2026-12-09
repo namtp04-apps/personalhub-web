@@ -6,6 +6,14 @@
  */
 
 export interface ResetPasswordRequest {
-  newPassword?: string;
-  confirmPassword?: string;
+  /**
+     * @minLength 1
+     * @pattern ^(?=.*[A-Za-z])(?=.*\d)(?=.*[!@]).{8,}$
+     */
+  newPassword: string;
+  /**
+     * @minLength 1
+     * @pattern ^(?=.*[A-Za-z])(?=.*\d)(?=.*[!@]).{8,}$
+     */
+  confirmPassword: string;
 }

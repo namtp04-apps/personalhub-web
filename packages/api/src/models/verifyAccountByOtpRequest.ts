@@ -6,6 +6,11 @@
  */
 
 export interface VerifyAccountByOtpRequest {
-  /** @minLength 1 */
+  /**
+     * @minLength 1
+     * @pattern ^\d{8}$
+     */
   otp: string;
+  /** @minLength 1 */
+  email: string;
 }

@@ -1,12 +1,14 @@
 import { AppLink } from '@/components/navigation';
-import { setAccessToken, useLogin } from '@repo/api';
+import { useLogin } from '@repo/api';
 import { Button, Description, Fieldset, Surface, toast } from '@repo/ui';
 import { type LoginSchemaValues } from '../schemas';
 import { loginMapper } from '../mappers';
 import { LoginFormInline } from '../components';
 import { useNavigate } from '@tanstack/react-router';
+import { useAuthStore } from '@/stores/auth';
 
 export const LoginPage = () => {
+  const authStore = useAuthStore();
   const navigate = useNavigate();
 
   const command = useLogin({
@@ -16,8 +18,7 @@ export const LoginPage = () => {
       },
       onSuccess: (data) => {
         const token = data.data?.accessToken || null;
-        localStorage.setItem('access_token', token || '');
-        setAccessToken(token);
+        authStore.setAccessToken(token);
 
         navigate({
           to: '/',
@@ -40,9 +41,11 @@ export const LoginPage = () => {
           <Description></Description>
           <Fieldset.Group>
             <LoginFormInline onSubmit={handleSubmit} />
-            <AppLink href="/password-reset/" className="link text-sm flex justify-end w-full">
-              Forgot password
-            </AppLink>
+            <div className="w-full flex justify-end items-center">
+              <AppLink href="/password-reset/" className="link text-sm">
+                Forgot password
+              </AppLink>
+            </div>
           </Fieldset.Group>
           <Fieldset.Actions>
             <Button fullWidth form="login-form" type="submit">

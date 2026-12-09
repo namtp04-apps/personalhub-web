@@ -6,6 +6,11 @@
  */
 
 export interface LoginRequest {
-  email?: string;
-  password?: string;
+  /** @minLength 1 */
+  email: string;
+  /**
+     * @minLength 1
+     * @pattern ^(?=.*[A-Za-z])(?=.*\d)(?=.*[!@]).{8,}$
+     */
+  password: string;
 }

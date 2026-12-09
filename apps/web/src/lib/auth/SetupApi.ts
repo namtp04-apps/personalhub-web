@@ -1,12 +1,9 @@
-import { ACCESS_TOKEN_STORAGE_KEY } from './constant';
+import { useAuthStore } from '@/stores/auth';
 import { setupApiInterceptors } from './SetupApiInterceptors';
-import { setAccessToken } from '@repo/api';
 
 export const setupApi = () => {
   setupApiInterceptors(() => {
-    setAccessToken(null);
-    localStorage.removeItem(ACCESS_TOKEN_STORAGE_KEY);
-
+    useAuthStore.getState().setAccessToken(null);
     window.location.href = '/login';
   });
 };

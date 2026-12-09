@@ -6,5 +6,6 @@
  */
 
 export interface ResendVerifyRegistrationRequest {
-  email?: string;
+  /** @minLength 1 */
+  email: string;
 }

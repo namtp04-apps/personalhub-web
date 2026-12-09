@@ -1,11 +1,13 @@
 import { AppLink } from '@/components/navigation';
-import { Button, Description, Fieldset, Surface, toast } from '@repo/ui';
+import { AppIcon, Button, Description, Fieldset, Surface, toast } from '@repo/ui';
 import { PasswordResetFormInline } from '../../components';
 import { useRequestPasswordReset } from '@repo/api';
 import type { PasswordResetSchemaValues } from '../../schemas';
 import { useNavigate } from '@tanstack/react-router';
+import { useAuthFlowStore } from '@/stores/auth';
 
 export const PasswordResetPage = () => {
+  const authFlowStore = useAuthFlowStore();
   const navigate = useNavigate();
 
   const command = useRequestPasswordReset({
@@ -29,13 +31,15 @@ export const PasswordResetPage = () => {
         email: data.email,
       },
     });
+    authFlowStore.setEmail(data.email);
   };
 
   return (
     <div className="max-w-sm mx-auto h-full grid place-items-center items-center">
       <Surface className="grid gap-2 max-sm:px-3 w-full">
-        <AppLink href="/login" className="link text-sm mb-8">
-          Sign in
+        <AppLink href="/login" className="link text-sm mb-8 space-x-1.5">
+          <AppIcon name="back" />
+          <span>Sign in</span>
         </AppLink>
         <Fieldset>
           <Fieldset.Legend className="mx-auto form-heading__title mb-2">Reset your password</Fieldset.Legend>
