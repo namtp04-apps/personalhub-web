@@ -6,5 +6,6 @@
  */
 
 export interface AuthResponse {
-  accessToken?: string;
+  /** @minLength 1 */
+  accessToken: string;
 }

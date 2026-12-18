@@ -16,10 +16,10 @@ import type {
 
 import type {
   ApiErrorResponse,
+  ApiResponseAccountVerificationResponse,
   ApiResponseAuthResponse,
-  ApiResponseRegisterUseCaseResult,
-  ApiResponseString,
-  ApiResponseVerifyRegistrationResponse,
+  ApiResponseRegisterResponse,
+  ApiResponseVoid,
   LoginRequest,
   RegisterRequest,
   RequestPasswordResetRequest,
@@ -43,7 +43,7 @@ export const resetPassword = (
 ) => {
 
 
-      return customInstance<ApiResponseString>(
+      return customInstance<ApiResponseVoid>(
       {url: `/api/v1/auth/password-reset/reset`, method: 'PUT',
       headers: {'Content-Type': 'application/json', },
       data: resetPasswordRequest, signal
@@ -104,7 +104,7 @@ const {mutation: mutationOptions} = options ?
 ) => {
 
 
-      return customInstance<ApiResponseRegisterUseCaseResult>(
+      return customInstance<ApiResponseRegisterResponse>(
       {url: `/api/v1/auth/register`, method: 'POST',
       headers: {'Content-Type': 'application/json', },
       data: registerRequest, signal
@@ -224,7 +224,7 @@ const {mutation: mutationOptions} = options ?
 ) => {
 
 
-      return customInstance<ApiResponseString>(
+      return customInstance<ApiResponseVoid>(
       {url: `/api/v1/auth/password-reset`, method: 'POST',
       headers: {'Content-Type': 'application/json', },
       data: requestPasswordResetRequest, signal
@@ -285,7 +285,7 @@ const {mutation: mutationOptions} = options ?
 ) => {
 
 
-      return customInstance<ApiResponseString>(
+      return customInstance<ApiResponseVoid>(
       {url: `/api/v1/auth/password-reset/otp`, method: 'POST',
       headers: {'Content-Type': 'application/json', },
       data: verifyPasswordResetByOtpRequest, signal
@@ -346,7 +346,7 @@ const {mutation: mutationOptions} = options ?
 ) => {
 
 
-      return customInstance<ApiResponseString>(
+      return customInstance<ApiResponseVoid>(
       {url: `/api/v1/auth/password-reset/link`, method: 'POST',
       headers: {'Content-Type': 'application/json', },
       data: verifyPasswordResetByTokenRequest, signal
@@ -407,7 +407,7 @@ const {mutation: mutationOptions} = options ?
 ) => {
 
 
-      return customInstance<ApiResponseString>(
+      return customInstance<ApiResponseVoid>(
       {url: `/api/v1/auth/logout`, method: 'POST', signal
     },
       );
@@ -527,7 +527,7 @@ const {mutation: mutationOptions} = options ?
 ) => {
 
 
-      return customInstance<ApiResponseString>(
+      return customInstance<ApiResponseVoid>(
       {url: `/api/v1/auth/account-verifications/resend`, method: 'POST',
       headers: {'Content-Type': 'application/json', },
       data: resendVerifyRegistrationRequest, signal
@@ -588,7 +588,7 @@ const {mutation: mutationOptions} = options ?
 ) => {
 
 
-      return customInstance<ApiResponseVerifyRegistrationResponse>(
+      return customInstance<ApiResponseAccountVerificationResponse>(
       {url: `/api/v1/auth/account-verifications/otp`, method: 'POST',
       headers: {'Content-Type': 'application/json', },
       data: verifyAccountByOtpRequest, signal
@@ -649,7 +649,7 @@ const {mutation: mutationOptions} = options ?
 ) => {
 
 
-      return customInstance<ApiResponseVerifyRegistrationResponse>(
+      return customInstance<ApiResponseAccountVerificationResponse>(
       {url: `/api/v1/auth/account-verifications/link`, method: 'POST',
       headers: {'Content-Type': 'application/json', },
       data: verifyAccountByTokenRequest, signal

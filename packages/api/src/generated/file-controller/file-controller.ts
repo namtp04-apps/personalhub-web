@@ -16,8 +16,8 @@ import type {
 
 import type {
   ApiErrorResponse,
-  ApiResponseCancelUploadFileResult,
-  ApiResponseCompleteUploadFileResult
+  ApiResponseCancelUploadFileResponse,
+  ApiResponseCompleteUploadFileResponse
 } from '../../models';
 
 import { customInstance } from '../../mutator/custom-instance';
@@ -32,7 +32,7 @@ export const completeFileUpload = (
 ) => {
 
 
-      return customInstance<ApiResponseCompleteUploadFileResult>(
+      return customInstance<ApiResponseCompleteUploadFileResponse>(
       {url: `/api/v1/files/complete/${id}`, method: 'PUT', signal
     },
       );
@@ -91,7 +91,7 @@ const {mutation: mutationOptions} = options ?
 ) => {
 
 
-      return customInstance<ApiResponseCancelUploadFileResult>(
+      return customInstance<ApiResponseCancelUploadFileResponse>(
       {url: `/api/v1/files/cancel/${id}`, method: 'PUT', signal
     },
       );

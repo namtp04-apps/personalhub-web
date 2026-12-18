@@ -6,31 +6,27 @@
  */
 import type {
   ApiErrorResponse,
-  ApiResponseArchiveExpenseResult,
+  ApiResponseAccountVerificationResponse,
+  ApiResponseArchivedExpensesResponse,
   ApiResponseAuthResponse,
-  ApiResponseCancelUploadFileResult,
-  ApiResponseCompleteUploadFileResult,
-  ApiResponseCreateExpenseCategoryResult,
-  ApiResponseCreateExpenseResult,
-  ApiResponseCreateUploadFileResult,
-  ApiResponseDeleteExpenseCategoryResult,
-  ApiResponseDeleteExpenseResult,
-  ApiResponseGetExpenseCategoryResult,
-  ApiResponseGetExpenseReportCategoryResult,
-  ApiResponseGetExpenseReportOverviewResult,
-  ApiResponseGetExpenseReportTrendResult,
-  ApiResponseGetExpenseResult,
-  ApiResponseGetProfileUseCaseResult,
-  ApiResponseRegisterUseCaseResult,
-  ApiResponseRestoreExpenseResult,
-  ApiResponseSearchArchivedExpensesResult,
-  ApiResponseSearchExpenseCategoriesResult,
-  ApiResponseSearchExpensesResult,
-  ApiResponseString,
-  ApiResponseUpdateExpenseCategoryResult,
-  ApiResponseUpdateExpenseResult,
-  ApiResponseUpdateProfileResult,
-  ApiResponseVerifyRegistrationResponse,
+  ApiResponseCancelUploadFileResponse,
+  ApiResponseCompleteUploadFileResponse,
+  ApiResponseExpenseActionResponse,
+  ApiResponseExpenseCategoriesResponse,
+  ApiResponseExpenseCategoryActionResponse,
+  ApiResponseExpenseCategoryResponse,
+  ApiResponseExpenseReportCategoriesResponse,
+  ApiResponseExpenseReportOverviewResponse,
+  ApiResponseExpenseReportTrendResponse,
+  ApiResponseExpenseResponse,
+  ApiResponseExpensesResponse,
+  ApiResponseGetExpenseCategoryResponse,
+  ApiResponseGetExpenseResponse,
+  ApiResponseGetProfileResponse,
+  ApiResponseRegisterResponse,
+  ApiResponseUpdateProfileResponse,
+  ApiResponseUploadFileResponse,
+  ApiResponseVoid,
   ChangePasswordRequest,
   CreateExpenseCategoryRequest,
   CreateExpenseRequest,
@@ -994,7 +990,7 @@ export type OperationTypes = {
     query: never;
     body: never;
     headers: never;
-    response: ApiResponseArchiveExpenseResult;
+    response: ApiResponseExpenseActionResponse;
     error: ApiErrorResponse;
   };
   "cancelFileUpload": {
@@ -1002,7 +998,7 @@ export type OperationTypes = {
     query: never;
     body: never;
     headers: never;
-    response: ApiResponseCancelUploadFileResult;
+    response: ApiResponseCancelUploadFileResponse;
     error: ApiErrorResponse;
   };
   "changePassword": {
@@ -1010,7 +1006,7 @@ export type OperationTypes = {
     query: never;
     body: ChangePasswordRequest;
     headers: never;
-    response: ApiResponseString;
+    response: ApiResponseVoid;
     error: ApiErrorResponse;
   };
   "completeFileUpload": {
@@ -1018,7 +1014,7 @@ export type OperationTypes = {
     query: never;
     body: never;
     headers: never;
-    response: ApiResponseCompleteUploadFileResult;
+    response: ApiResponseCompleteUploadFileResponse;
     error: ApiErrorResponse;
   };
   "createExpense": {
@@ -1026,7 +1022,7 @@ export type OperationTypes = {
     query: never;
     body: CreateExpenseRequest;
     headers: never;
-    response: ApiResponseCreateExpenseResult;
+    response: ApiResponseExpenseResponse;
     error: ApiErrorResponse;
   };
   "createExpenseCategory": {
@@ -1034,7 +1030,7 @@ export type OperationTypes = {
     query: never;
     body: CreateExpenseCategoryRequest;
     headers: never;
-    response: ApiResponseCreateExpenseCategoryResult;
+    response: ApiResponseExpenseCategoryResponse;
     error: ApiErrorResponse;
   };
   "deleteExpense": {
@@ -1042,7 +1038,7 @@ export type OperationTypes = {
     query: never;
     body: never;
     headers: never;
-    response: ApiResponseDeleteExpenseResult;
+    response: ApiResponseExpenseActionResponse;
     error: ApiErrorResponse;
   };
   "deleteExpenseCategory": {
@@ -1050,7 +1046,7 @@ export type OperationTypes = {
     query: never;
     body: never;
     headers: never;
-    response: ApiResponseDeleteExpenseCategoryResult;
+    response: ApiResponseExpenseCategoryActionResponse;
     error: ApiErrorResponse;
   };
   "exportExpenses": {
@@ -1066,7 +1062,7 @@ export type OperationTypes = {
     query: never;
     body: never;
     headers: never;
-    response: ApiResponseGetExpenseResult;
+    response: ApiResponseGetExpenseResponse;
     error: ApiErrorResponse;
   };
   "getExpenseCategory": {
@@ -1074,7 +1070,7 @@ export type OperationTypes = {
     query: never;
     body: never;
     headers: never;
-    response: ApiResponseGetExpenseCategoryResult;
+    response: ApiResponseGetExpenseCategoryResponse;
     error: ApiErrorResponse;
   };
   "getExpenseReportCategories": {
@@ -1082,7 +1078,7 @@ export type OperationTypes = {
     query: GetExpenseReportCategoriesParams;
     body: never;
     headers: never;
-    response: ApiResponseGetExpenseReportCategoryResult;
+    response: ApiResponseExpenseReportCategoriesResponse;
     error: ApiErrorResponse;
   };
   "getExpenseReportOverview": {
@@ -1090,7 +1086,7 @@ export type OperationTypes = {
     query: GetExpenseReportOverviewParams;
     body: never;
     headers: never;
-    response: ApiResponseGetExpenseReportOverviewResult;
+    response: ApiResponseExpenseReportOverviewResponse;
     error: ApiErrorResponse;
   };
   "getExpenseReportTrends": {
@@ -1098,7 +1094,7 @@ export type OperationTypes = {
     query: GetExpenseReportTrendsParams;
     body: never;
     headers: never;
-    response: ApiResponseGetExpenseReportTrendResult;
+    response: ApiResponseExpenseReportTrendResponse;
     error: ApiErrorResponse;
   };
   "getProfile": {
@@ -1106,7 +1102,7 @@ export type OperationTypes = {
     query: never;
     body: never;
     headers: never;
-    response: ApiResponseGetProfileUseCaseResult;
+    response: ApiResponseGetProfileResponse;
     error: ApiErrorResponse;
   };
   "login": {
@@ -1122,7 +1118,7 @@ export type OperationTypes = {
     query: never;
     body: never;
     headers: never;
-    response: ApiResponseString;
+    response: ApiResponseVoid;
     error: ApiErrorResponse;
   };
   "refreshToken": {
@@ -1138,7 +1134,7 @@ export type OperationTypes = {
     query: never;
     body: RegisterRequest;
     headers: never;
-    response: ApiResponseRegisterUseCaseResult;
+    response: ApiResponseRegisterResponse;
     error: ApiErrorResponse;
   };
   "requestPasswordReset": {
@@ -1146,7 +1142,7 @@ export type OperationTypes = {
     query: never;
     body: RequestPasswordResetRequest;
     headers: never;
-    response: ApiResponseString;
+    response: ApiResponseVoid;
     error: ApiErrorResponse;
   };
   "resendAccountVerification": {
@@ -1154,7 +1150,7 @@ export type OperationTypes = {
     query: never;
     body: ResendVerifyRegistrationRequest;
     headers: never;
-    response: ApiResponseString;
+    response: ApiResponseVoid;
     error: ApiErrorResponse;
   };
   "resetPassword": {
@@ -1162,7 +1158,7 @@ export type OperationTypes = {
     query: never;
     body: ResetPasswordRequest;
     headers: never;
-    response: ApiResponseString;
+    response: ApiResponseVoid;
     error: ApiErrorResponse;
   };
   "restoreExpense": {
@@ -1170,7 +1166,7 @@ export type OperationTypes = {
     query: never;
     body: never;
     headers: never;
-    response: ApiResponseRestoreExpenseResult;
+    response: ApiResponseExpenseActionResponse;
     error: ApiErrorResponse;
   };
   "searchArchivedExpenses": {
@@ -1178,7 +1174,7 @@ export type OperationTypes = {
     query: SearchArchivedExpensesParams;
     body: never;
     headers: never;
-    response: ApiResponseSearchArchivedExpensesResult;
+    response: ApiResponseArchivedExpensesResponse;
     error: ApiErrorResponse;
   };
   "searchExpenseCategories": {
@@ -1186,7 +1182,7 @@ export type OperationTypes = {
     query: SearchExpenseCategoriesParams;
     body: never;
     headers: never;
-    response: ApiResponseSearchExpenseCategoriesResult;
+    response: ApiResponseExpenseCategoriesResponse;
     error: ApiErrorResponse;
   };
   "searchExpenses": {
@@ -1194,7 +1190,7 @@ export type OperationTypes = {
     query: SearchExpensesParams;
     body: never;
     headers: never;
-    response: ApiResponseSearchExpensesResult;
+    response: ApiResponseExpensesResponse;
     error: ApiErrorResponse;
   };
   "updateExpense": {
@@ -1202,7 +1198,7 @@ export type OperationTypes = {
     query: never;
     body: UpdateExpenseRequest;
     headers: never;
-    response: ApiResponseUpdateExpenseResult;
+    response: ApiResponseExpenseResponse;
     error: ApiErrorResponse;
   };
   "updateExpenseCategory": {
@@ -1210,7 +1206,7 @@ export type OperationTypes = {
     query: never;
     body: UpdateExpenseCategoryRequest;
     headers: never;
-    response: ApiResponseUpdateExpenseCategoryResult;
+    response: ApiResponseExpenseCategoryResponse;
     error: ApiErrorResponse;
   };
   "updateProfile": {
@@ -1218,7 +1214,7 @@ export type OperationTypes = {
     query: never;
     body: UpdateProfileRequest;
     headers: never;
-    response: ApiResponseUpdateProfileResult;
+    response: ApiResponseUpdateProfileResponse;
     error: ApiErrorResponse;
   };
   "uploadAvatar": {
@@ -1226,7 +1222,7 @@ export type OperationTypes = {
     query: never;
     body: CreateUploadFileRequest;
     headers: never;
-    response: ApiResponseCreateUploadFileResult;
+    response: ApiResponseUploadFileResponse;
     error: ApiErrorResponse;
   };
   "verifyAccountByOtp": {
@@ -1234,7 +1230,7 @@ export type OperationTypes = {
     query: never;
     body: VerifyAccountByOtpRequest;
     headers: never;
-    response: ApiResponseVerifyRegistrationResponse;
+    response: ApiResponseAccountVerificationResponse;
     error: ApiErrorResponse;
   };
   "verifyAccountByToken": {
@@ -1242,7 +1238,7 @@ export type OperationTypes = {
     query: never;
     body: VerifyAccountByTokenRequest;
     headers: never;
-    response: ApiResponseVerifyRegistrationResponse;
+    response: ApiResponseAccountVerificationResponse;
     error: ApiErrorResponse;
   };
   "verifyPasswordResetByOtp": {
@@ -1250,7 +1246,7 @@ export type OperationTypes = {
     query: never;
     body: VerifyPasswordResetByOtpRequest;
     headers: never;
-    response: ApiResponseString;
+    response: ApiResponseVoid;
     error: ApiErrorResponse;
   };
   "verifyPasswordResetByToken": {
@@ -1258,7 +1254,7 @@ export type OperationTypes = {
     query: never;
     body: VerifyPasswordResetByTokenRequest;
     headers: never;
-    response: ApiResponseString;
+    response: ApiResponseVoid;
     error: ApiErrorResponse;
   };
 };

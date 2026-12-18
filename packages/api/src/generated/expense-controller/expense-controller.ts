@@ -25,17 +25,14 @@ import type {
 
 import type {
   ApiErrorResponse,
-  ApiResponseArchiveExpenseResult,
-  ApiResponseCreateExpenseResult,
-  ApiResponseDeleteExpenseResult,
-  ApiResponseGetExpenseReportCategoryResult,
-  ApiResponseGetExpenseReportOverviewResult,
-  ApiResponseGetExpenseReportTrendResult,
-  ApiResponseGetExpenseResult,
-  ApiResponseRestoreExpenseResult,
-  ApiResponseSearchArchivedExpensesResult,
-  ApiResponseSearchExpensesResult,
-  ApiResponseUpdateExpenseResult,
+  ApiResponseArchivedExpensesResponse,
+  ApiResponseExpenseActionResponse,
+  ApiResponseExpenseReportCategoriesResponse,
+  ApiResponseExpenseReportOverviewResponse,
+  ApiResponseExpenseReportTrendResponse,
+  ApiResponseExpenseResponse,
+  ApiResponseExpensesResponse,
+  ApiResponseGetExpenseResponse,
   CreateExpenseRequest,
   ExportExpensesRequest,
   GetExpenseReportCategoriesParams,
@@ -73,7 +70,7 @@ export const searchExpenses = (
 ) => {
 
 
-      return customInstance<ApiResponseSearchExpensesResult>(
+      return customInstance<ApiResponseExpensesResponse>(
       {url: `/api/v1/expenses`, method: 'GET',
         params, signal
     },
@@ -159,7 +156,7 @@ export const createExpense = (
 ) => {
 
 
-      return customInstance<ApiResponseCreateExpenseResult>(
+      return customInstance<ApiResponseExpenseResponse>(
       {url: `/api/v1/expenses`, method: 'POST',
       headers: {'Content-Type': 'application/json', },
       data: createExpenseRequest, signal
@@ -220,7 +217,7 @@ const {mutation: mutationOptions} = options ?
 ) => {
 
 
-      return customInstance<ApiResponseRestoreExpenseResult>(
+      return customInstance<ApiResponseExpenseActionResponse>(
       {url: `/api/v1/expenses/restore/${id}`, method: 'POST', signal
     },
       );
@@ -340,7 +337,7 @@ const {mutation: mutationOptions} = options ?
 ) => {
 
 
-      return customInstance<ApiResponseGetExpenseResult>(
+      return customInstance<ApiResponseGetExpenseResponse>(
       {url: `/api/v1/expenses/${id}`, method: 'GET', signal
     },
       );
@@ -425,7 +422,7 @@ export const deleteExpense = (
 ) => {
 
 
-      return customInstance<ApiResponseDeleteExpenseResult>(
+      return customInstance<ApiResponseExpenseActionResponse>(
       {url: `/api/v1/expenses/${id}`, method: 'DELETE', signal
     },
       );
@@ -485,7 +482,7 @@ const {mutation: mutationOptions} = options ?
 ) => {
 
 
-      return customInstance<ApiResponseUpdateExpenseResult>(
+      return customInstance<ApiResponseExpenseResponse>(
       {url: `/api/v1/expenses/${id}`, method: 'PATCH',
       headers: {'Content-Type': 'application/json', },
       data: updateExpenseRequest, signal
@@ -546,7 +543,7 @@ const {mutation: mutationOptions} = options ?
 ) => {
 
 
-      return customInstance<ApiResponseGetExpenseReportTrendResult>(
+      return customInstance<ApiResponseExpenseReportTrendResponse>(
       {url: `/api/v1/expenses/reports/trends`, method: 'GET',
         params, signal
     },
@@ -632,7 +629,7 @@ export const getExpenseReportOverview = (
 ) => {
 
 
-      return customInstance<ApiResponseGetExpenseReportOverviewResult>(
+      return customInstance<ApiResponseExpenseReportOverviewResponse>(
       {url: `/api/v1/expenses/reports/overview`, method: 'GET',
         params, signal
     },
@@ -718,7 +715,7 @@ export const getExpenseReportCategories = (
 ) => {
 
 
-      return customInstance<ApiResponseGetExpenseReportCategoryResult>(
+      return customInstance<ApiResponseExpenseReportCategoriesResponse>(
       {url: `/api/v1/expenses/reports/categories`, method: 'GET',
         params, signal
     },
@@ -804,7 +801,7 @@ export const searchArchivedExpenses = (
 ) => {
 
 
-      return customInstance<ApiResponseSearchArchivedExpensesResult>(
+      return customInstance<ApiResponseArchivedExpensesResponse>(
       {url: `/api/v1/expenses/archived`, method: 'GET',
         params, signal
     },
@@ -890,7 +887,7 @@ export const archiveExpense = (
 ) => {
 
 
-      return customInstance<ApiResponseArchiveExpenseResult>(
+      return customInstance<ApiResponseExpenseActionResponse>(
       {url: `/api/v1/expenses/archive/${id}`, method: 'DELETE', signal
     },
       );

@@ -6,7 +6,10 @@
  */
 
 export interface LoginRequest {
-  /** @minLength 1 */
+  /**
+     * @minLength 1
+     * @pattern ^[\w.-]+@[\w.-]+\.[a-z]{2,}$
+     */
   email: string;
   /**
      * @minLength 1

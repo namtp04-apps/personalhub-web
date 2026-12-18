@@ -1,7 +1,7 @@
-import { LoginPage } from "@/features/auth";
-import { createFileRoute } from "@tanstack/react-router";
+import { LoginPage } from '@/features/auth/pages/login-page';
+import { createFileRoute } from '@tanstack/react-router';
 
-export const Route = createFileRoute("/_auth/login")({
+export const Route = createFileRoute('/_auth/login')({
   component: RouteComponent,
 });
 

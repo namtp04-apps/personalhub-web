@@ -25,10 +25,10 @@ import type {
 
 import type {
   ApiErrorResponse,
-  ApiResponseCreateUploadFileResult,
-  ApiResponseGetProfileUseCaseResult,
-  ApiResponseString,
-  ApiResponseUpdateProfileResult,
+  ApiResponseGetProfileResponse,
+  ApiResponseUpdateProfileResponse,
+  ApiResponseUploadFileResponse,
+  ApiResponseVoid,
   ChangePasswordRequest,
   CreateUploadFileRequest,
   UpdateProfileRequest
@@ -61,7 +61,7 @@ export const changePassword = (
 ) => {
 
 
-      return customInstance<ApiResponseString>(
+      return customInstance<ApiResponseVoid>(
       {url: `/api/v1/profile/change-password`, method: 'PUT',
       headers: {'Content-Type': 'application/json', },
       data: changePasswordRequest, signal
@@ -122,7 +122,7 @@ const {mutation: mutationOptions} = options ?
 ) => {
 
 
-      return customInstance<ApiResponseCreateUploadFileResult>(
+      return customInstance<ApiResponseUploadFileResponse>(
       {url: `/api/v1/profile/avatar/upload`, method: 'POST',
       headers: {'Content-Type': 'application/json', },
       data: createUploadFileRequest, signal
@@ -183,7 +183,7 @@ const {mutation: mutationOptions} = options ?
 ) => {
 
 
-      return customInstance<ApiResponseGetProfileUseCaseResult>(
+      return customInstance<ApiResponseGetProfileResponse>(
       {url: `/api/v1/profile`, method: 'GET', signal
     },
       );
@@ -268,7 +268,7 @@ export const updateProfile = (
 ) => {
 
 
-      return customInstance<ApiResponseUpdateProfileResult>(
+      return customInstance<ApiResponseUpdateProfileResponse>(
       {url: `/api/v1/profile`, method: 'PATCH',
       headers: {'Content-Type': 'application/json', },
       data: updateProfileRequest, signal

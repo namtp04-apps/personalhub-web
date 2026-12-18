@@ -25,11 +25,10 @@ import type {
 
 import type {
   ApiErrorResponse,
-  ApiResponseCreateExpenseCategoryResult,
-  ApiResponseDeleteExpenseCategoryResult,
-  ApiResponseGetExpenseCategoryResult,
-  ApiResponseSearchExpenseCategoriesResult,
-  ApiResponseUpdateExpenseCategoryResult,
+  ApiResponseExpenseCategoriesResponse,
+  ApiResponseExpenseCategoryActionResponse,
+  ApiResponseExpenseCategoryResponse,
+  ApiResponseGetExpenseCategoryResponse,
   CreateExpenseCategoryRequest,
   SearchExpenseCategoriesParams,
   UpdateExpenseCategoryRequest
@@ -62,7 +61,7 @@ export const searchExpenseCategories = (
 ) => {
 
 
-      return customInstance<ApiResponseSearchExpenseCategoriesResult>(
+      return customInstance<ApiResponseExpenseCategoriesResponse>(
       {url: `/api/v1/expense-categories`, method: 'GET',
         params, signal
     },
@@ -148,7 +147,7 @@ export const createExpenseCategory = (
 ) => {
 
 
-      return customInstance<ApiResponseCreateExpenseCategoryResult>(
+      return customInstance<ApiResponseExpenseCategoryResponse>(
       {url: `/api/v1/expense-categories`, method: 'POST',
       headers: {'Content-Type': 'application/json', },
       data: createExpenseCategoryRequest, signal
@@ -209,7 +208,7 @@ const {mutation: mutationOptions} = options ?
 ) => {
 
 
-      return customInstance<ApiResponseGetExpenseCategoryResult>(
+      return customInstance<ApiResponseGetExpenseCategoryResponse>(
       {url: `/api/v1/expense-categories/${id}`, method: 'GET', signal
     },
       );
@@ -294,7 +293,7 @@ export const deleteExpenseCategory = (
 ) => {
 
 
-      return customInstance<ApiResponseDeleteExpenseCategoryResult>(
+      return customInstance<ApiResponseExpenseCategoryActionResponse>(
       {url: `/api/v1/expense-categories/${id}`, method: 'DELETE', signal
     },
       );
@@ -354,7 +353,7 @@ const {mutation: mutationOptions} = options ?
 ) => {
 
 
-      return customInstance<ApiResponseUpdateExpenseCategoryResult>(
+      return customInstance<ApiResponseExpenseCategoryResponse>(
       {url: `/api/v1/expense-categories/${id}`, method: 'PATCH',
       headers: {'Content-Type': 'application/json', },
       data: updateExpenseCategoryRequest, signal

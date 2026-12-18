@@ -1,9 +1,8 @@
-import { RoutePending } from '@/components/router';
-import { Outlet, createRootRoute } from '@tanstack/react-router';
+import type { RouterContext } from '@/router';
+import { Outlet, createRootRouteWithContext } from '@tanstack/react-router';
 
-export const Route = createRootRoute({
+export const Route = createRootRouteWithContext<RouterContext>()({
   component: RootComponent,
-  pendingComponent: RoutePending,
 });
 
 function RootComponent() {
